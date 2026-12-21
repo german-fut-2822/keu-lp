@@ -16,7 +16,7 @@
   explícitos y `loading="lazy"` salvo hero/logo (`eager` + `fetchpriority="high"`).
 - Contenido: fuente única en `src/data/landing.ts`, tipado con TypeScript; debe coincidir
   carácter por carácter con `CONTENT_LOCK.md`.
-- Enlaces: registro centralizado en `src/data/links.ts` (`LinkKey` → URL o `null`). Ver sección 3.
+- Enlaces: registro centralizado en `src/data/links.ts` (`LinkKey` → URL). Ver sección 3.
 
 ## 2. Verificación de contenido
 
@@ -37,45 +37,32 @@
 - **"Agenda tu visita"**: aparece en el Hero y en el cierre ("Visítanos y recorre la colección"),
   igual que en el Google Sites, y se repite una **tercera vez** en la barra de navegación fija
   (header persistente) como CTA de conversión principal siempre visible. Mismo texto exacto, mismo
-  destino (pendiente), misma intención en las 3 apariciones.
+  destino de WhatsApp, misma intención en las 3 apariciones.
 - **"Pregunta por esta colección →"**: se repite una vez por cada una de las 6 tarjetas de
   colección (Salas, Comedores, Recámaras, Sillas, Ocasional, Exterior), tal como en la fuente.
 - **"Contactar WhatsApp"** y **"Cómo llegar"**: se repiten una vez por cada una de las 4 sucursales,
   tal como en la fuente.
 
-## 3. Enlaces pendientes de confirmación por el cliente
+## 3. Enlaces de conversión confirmados
 
-Se inspeccionó el `href` real de **todos** los enlaces del Google Sites
-(`document.querySelectorAll('a[href]')`). **Sin excepción**, todos resuelven —vía el redirector de
-Google— al marcador provisional `http://www`. Es decir: ningún destino de CTA está confirmado en la
-fuente.
+Los CTA generales se conectaron al WhatsApp `+52 81 1035 8412` mediante `wa.me`. Cada enlace incluye
+un mensaje precargado que identifica la landing de Muebles KEU y conserva el contexto del clic:
+visita general, colección específica, personalización o proyecto profesional.
 
-Por diseño (`src/data/links.ts`), mientras un valor permanezca en `null`, el CTA correspondiente se
-renderiza como `<button type="button" aria-disabled="true">` (ver `src/components/ui/Cta.astro`):
-mismo texto visible, sin `href="#"`, sin salto al inicio de la página, sin navegación engañosa, con
-un estado visual atenuado y un sufijo solo para lectores de pantalla
-("enlace pendiente de confirmación por el cliente").
+Los CTA de cada showroom utilizan su número directo: Calzada San Pedro (`+52 81 3470 1122`), El Uro
+(`+52 81 3470 1123`), Plaza Lúa (`+52 81 1421 3405`) y Plaza Sikara (`+52 81 1153 0695`). El mensaje
+precargado también identifica la sucursal seleccionada.
 
-Para activar cada enlace, reemplazar su valor `null` en `src/data/links.ts` por la URL real:
+Los cuatro CTA "Cómo llegar" utilizan los enlaces de Google Maps entregados por el cliente. Los
+enlaces de Calzada San Pedro, Plaza Lúa y Plaza Sikara se validaron directamente. El enlace recibido
+para El Uro incluía un carácter `Ç` final y devolvía HTTP 400; se retiró únicamente ese carácter y el
+enlace resultante se verificó contra la ficha "Muebles Keu El Uro".
 
-| Clave | CTA | Qué debe proporcionar el cliente |
-|---|---|---|
-| `hero-agenda-visita`, `header-agenda-visita`, `cierre-agenda-visita` | "Agenda tu visita" (×3) | Un único destino: formulario de agendado, WhatsApp general o calendario de citas |
-| `coleccion-salas` … `coleccion-exterior` | "Pregunta por esta colección →" (×6) | Destino por colección: puede ser el mismo WhatsApp con mensaje distinto por colección, o una página de catálogo por categoría |
-| `personaliza-empieza-diseno` | "Empieza tu diseño" | Formulario o contacto específico del servicio de personalización |
-| `sucursal-*-whatsapp` (×4) | "Contactar WhatsApp" por sucursal | Número de WhatsApp real de cada una de las 4 sucursales (`wa.me/<número>`) |
-| `sucursal-*-llegar` (×4) | "Cómo llegar" por sucursal | URL de Google Maps confirmada para cada una de las 4 sucursales |
-| `proyecto-solicita-cita` | "Solicita una cita" | Contacto del equipo de proyectos profesionales |
+Todos los destinos externos abren en una pestaña nueva con `rel="noopener noreferrer"`.
 
-### 3.1 Nota importante sobre `keu.mx`
-
-El sitio oficial (`https://www.keu.mx/pages/contacto`) **sí** publica WhatsApp y Google Maps reales,
-pero solo para **2 de las 4** sucursales (Calzada San Pedro y El Uro), con una redacción de
-dirección ligeramente distinta a la del Google Sites. Siguiendo la jerarquía de fuentes del brief
-—el Google Sites es la fuente exclusiva y absoluta del contenido editorial, y está prohibido tomar
-del sitio oficial información de contacto que no aparezca en el Google Sites—, **no se usaron** esos
-números ni URLs. Se recomienda que el cliente confirme si esos datos siguen vigentes y los
-proporcione explícitamente para las 4 sucursales, en vez de asumir que coinciden con `keu.mx`.
+La sección de sucursales muestra los cuatro mapas de Google Maps de forma simultánea en una retícula
+4×1 en escritorio, 2×2 en tableta y 1×4 en móvil. Los iframes usan carga diferida nativa y cada
+tarjeta conserva el teléfono, WhatsApp y enlace externo "Cómo llegar" de su ubicación.
 
 ## 4. Identidad visual aplicada
 
@@ -83,8 +70,8 @@ proporcione explícitamente para las 4 sucursales, en vez de asumir que coincide
   `src/styles/tokens.css`). Los grafitos/piedra se reservan para líneas, bordes y texto secundario
   (nunca se redujo todo a beige/nogal).
 - Logotipo original (`src/assets/brand/keu-logo.png`), sin reconstrucción, deformación ni
-  recoloreo. Sobre fondos oscuros (footer; overlay del header mientras se ve el hero) se coloca
-  sobre una **placa neutra** color Lino —nunca con filtros CSS— conforme al PDF.
+  recoloreo. En el header se mantiene sobre una superficie clara translúcida y en el footer sobre
+  el fondo Lino, nunca mediante filtros CSS.
 - Dirección visual: editorial cálida, retículas arquitectónicas (mosaico de colecciones con
   divisores de 1–2 px en vez de tarjetas con sombra/esquinas redondeadas), tipografía con jerarquía
   marcada, fotografía de gran formato como protagonista, un único momento de animación orquestada
@@ -149,10 +136,23 @@ pasar el cursor sobre cada tarjeta del mosaico, fila de sucursal que se ilumina 
 Caramelo al pasar el cursor, zoom suave en imágenes al pasar el cursor, nudge horizontal en los
 CTA de texto. Todo respeta `prefers-reduced-motion`.
 
-## 8. Limitaciones conocidas
+## 8. Ajuste de densidad y consistencia (ronda 3)
 
-- Los 18 destinos de CTA están pendientes de confirmación del cliente (sección 3); hasta entonces
-  son controles deshabilitados, no enlaces reales.
+- Las seis colecciones usan tarjetas de proporción y altura uniformes: 3 columnas en escritorio,
+  2 en tableta y 1 en móvil, sin traslapes ni piezas protagonistas de tamaño arbitrario.
+- Los cuatro diferenciadores tienen la misma altura y alineación, con un icono lineal propio para
+  reforzar su lectura sin alterar el contenido aprobado.
+- Los cuatro mapas quedan visibles sin pestañas. La tarjeta de proyecto es completamente opaca y
+  se coloca por encima de la fotografía mediante una capa explícita.
+- Se redujo el espaciado vertical global y el alto del header. El footer se amplió con accesos a
+  colecciones, ubicaciones, WhatsApp y teléfonos directos de cada sucursal.
+- La revisión visual se realizó en escritorio (1280×720) y móvil (390×844), sin desbordamiento
+  horizontal.
+
+## 9. Limitaciones conocidas
+
+- Los CTA generales comparten el número principal confirmado por el cliente; los CTA de sucursal
+  utilizan los cuatro números directos proporcionados.
 - Las fotografías son auténticas de `keu.mx` pero no corresponden necesariamente a las sucursales,
   colecciones exactas o SKUs que el cliente venda en cada showroom local: se eligieron por
   coherencia de ambiente/categoría (ver `ASSET_SOURCES.md`), no por confirmación 1:1 de inventario

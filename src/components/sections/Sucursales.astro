@@ -4,134 +4,81 @@ import { sucursales } from '../../data/landing';
 ---
 
 <section class="sucursales section section-seam" id="sucursales">
-  <div class="container">
+  <div class="container--wide">
     <div class="sucursales__intro reveal">
-      <h2 class="section-heading">{sucursales.heading}</h2>
+      <div>
+        <span class="sucursales__eyebrow" aria-hidden="true">KEU</span>
+        <h2 class="section-heading">{sucursales.heading}</h2>
+      </div>
       <p class="section-intro">{sucursales.paragraph}</p>
     </div>
 
-    <ul class="sucursales__list reveal">
-      {
-        sucursales.items.map((item) => (
-          <li class="sucursales__item">
-            <h3 class="sucursales__name">{item.name}</h3>
-            <p class="sucursales__address">{item.address}</p>
-            <p class="sucursales__hours">{item.hours}</p>
-            <div class="sucursales__actions">
-              <Cta linkKey={item.whatsappKey} variant="outline">
-                Contactar WhatsApp
-              </Cta>
-              <Cta linkKey={item.directionsKey} variant="inline">
-                Cómo llegar
-              </Cta>
+    <ul class="location-grid">
+      {sucursales.items.map((item, index) => (
+        <li class="location-card reveal" data-reveal="scale">
+          <figure class="location-card__map">
+            <iframe
+              src={item.mapEmbedUrl}
+              title={`Mapa de ${item.name}`}
+              width="600"
+              height="450"
+              style="border:0;"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </figure>
+          <div class="location-card__body">
+            <span class="location-card__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3 class="location-card__name">{item.name}</h3>
+            <p class="location-card__address">{item.address}</p>
+            <p class="location-card__hours">{item.hours}</p>
+            <a class="location-card__phone" href={`tel:${item.phone.replace(/\s/g, '')}`}>{item.phone}</a>
+            <div class="location-card__actions">
+              <Cta linkKey={item.whatsappKey} variant="outline">Contactar WhatsApp</Cta>
+              <Cta linkKey={item.directionsKey} variant="inline">Cómo llegar</Cta>
             </div>
-          </li>
-        ))
-      }
+          </div>
+        </li>
+      ))}
     </ul>
   </div>
 </section>
 
 <style>
-  .sucursales {
-    background: var(--color-grafito);
-  }
+  .sucursales { background: linear-gradient(135deg, #242321, var(--color-grafito) 58%, #201b18); }
+  .sucursales__intro { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: var(--space-xl); margin-bottom: var(--space-lg); }
+  .sucursales__intro > div { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .sucursales .section-heading { max-width: 13ch; color: var(--color-lino); }
+  .sucursales .section-intro { justify-self: end; color: #d7c0ac; }
+  .sucursales__eyebrow { display: flex; align-items: center; gap: var(--space-sm); color: var(--color-caramelo); font-family: var(--font-editorial); font-style: italic; font-size: var(--fs-600); }
+  .sucursales__eyebrow::after { content: ''; width: 4rem; height: 1px; background: currentColor; }
 
-  .sucursales .section-heading,
-  .sucursales .section-intro {
-    color: var(--text-heading-on-dark);
-  }
+  .location-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-sm); }
+  .location-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--border-hairline-on-dark); background: rgba(247,231,215,.045); transition: transform var(--duration-base) var(--ease-editorial), border-color var(--duration-base) var(--ease-editorial), background var(--duration-base) var(--ease-editorial); }
+  .location-card:hover { transform: translateY(-6px); border-color: rgba(201,151,114,.62); background: rgba(173,124,90,.1); }
+  .location-card__map { position: relative; width: 100%; aspect-ratio: 4 / 3; margin: 0; overflow: hidden; border-bottom: 1px solid var(--border-hairline-on-dark); background: #171717; }
+  .location-card__map::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(247,231,215,.08); }
+  .location-card__map iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.78) sepia(.08); }
+  .location-card__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem,2vw,2rem); }
+  .location-card__number { color: var(--color-piedra); font-size: var(--fs-200); letter-spacing: .18em; }
+  .location-card__name { margin-top: var(--space-sm); color: var(--color-caramelo); font-family: var(--font-editorial); font-style: italic; font-size: clamp(1.65rem,2vw,2.25rem); }
+  .location-card__address { margin-top: var(--space-sm); color: #ead5c1; font-size: var(--fs-300); line-height: 1.6; }
+  .location-card__hours { margin-top: var(--space-xs); color: #beb3aa; font-size: var(--fs-300); }
+  .location-card__phone { margin-top: .4rem; color: var(--color-arena); font-size: var(--fs-300); text-decoration: none; border-bottom: 1px solid transparent; }
+  .location-card__phone:hover { border-color: currentColor; }
+  .location-card__actions { width: 100%; margin-top: auto; padding-top: var(--space-md); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); color: var(--color-lino); }
+  .sucursales :global(.cta--outline) { width: 100%; justify-content: center; border-color: var(--border-hairline-on-dark); color: var(--color-lino); }
+  .sucursales :global(.cta--inline) { color: #d7c0ac; }
 
-  .sucursales .section-intro {
-    color: var(--text-on-dark);
+  @media (max-width: 72rem) {
+    .location-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .location-card__map { aspect-ratio: 16 / 9; }
   }
-
-  .sucursales__intro {
-    margin-bottom: var(--space-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  .sucursales__list {
-    border-top: 1px solid var(--border-hairline-on-dark);
-  }
-
-  .sucursales__item {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: var(--space-md);
-    padding-block: var(--space-md);
-    padding-inline-start: var(--space-sm);
-    border-bottom: 1px solid var(--border-hairline-on-dark);
-    border-inline-start: 2px solid transparent;
-    transition:
-      border-color var(--duration-base) var(--ease-editorial),
-      background-color var(--duration-base) var(--ease-editorial),
-      padding-inline-start var(--duration-base) var(--ease-editorial);
-  }
-
-  .sucursales__item:hover {
-    border-inline-start-color: var(--color-caramelo);
-    background: rgba(173, 124, 90, 0.08);
-    padding-inline-start: var(--space-md);
-  }
-
-  .sucursales__name {
-    font-family: var(--font-editorial);
-    font-style: italic;
-    font-weight: 600;
-    font-size: var(--fs-700);
-    color: var(--color-caramelo);
-  }
-
-  .sucursales__address {
-    font-size: var(--fs-300);
-    color: var(--text-on-dark);
-  }
-
-  .sucursales__hours {
-    font-size: var(--fs-300);
-    color: var(--text-on-dark-muted);
-    grid-column: 1;
-  }
-
-  .sucursales__actions {
-    grid-column: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: var(--space-xs);
-    color: var(--text-heading-on-dark);
-  }
-
-  .sucursales :global(.cta--outline) {
-    border-color: var(--border-hairline-on-dark);
-    color: var(--text-heading-on-dark);
-  }
-
-  .sucursales :global(.cta--inline) {
-    color: var(--text-on-dark);
-  }
-
-  @media (max-width: 56rem) {
-    .sucursales__item,
-    .sucursales__item:hover {
-      grid-template-columns: 1fr;
-      row-gap: var(--space-2xs);
-      padding-inline-start: var(--space-sm);
-    }
-    .sucursales__hours {
-      grid-column: 1;
-    }
-    .sucursales__actions {
-      grid-column: 1 / -1;
-      flex-direction: row;
-      align-items: center;
-      justify-content: flex-start;
-      margin-top: var(--space-xs);
-    }
+  @media (max-width: 46rem) {
+    .sucursales__intro { grid-template-columns: 1fr; gap: var(--space-md); }
+    .sucursales .section-intro { justify-self: start; }
+    .location-grid { grid-template-columns: 1fr; }
+    .location-card__map { aspect-ratio: 4 / 3; }
   }
 </style>

@@ -34,6 +34,12 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-caramelo);
+  color: var(--color-grafito);
 }
 
 img,
@@ -55,7 +61,7 @@ h3 {
   color: var(--text-heading);
   line-height: 1.08;
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.035em;
 }
 
 p {
@@ -81,6 +87,13 @@ ul {
 .container {
   width: 100%;
   max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--content-pad);
+}
+
+.container--wide {
+  width: 100%;
+  max-width: 1560px;
   margin-inline: auto;
   padding-inline: var(--content-pad);
 }
@@ -111,8 +124,17 @@ ul {
 
 /* Costura de acento entre secciones: el único hilo de color vivo que recorre
    toda la página y marca cada cambio de tono. */
-.section-seam {
-  border-top: 3px solid var(--color-caramelo);
+.section-seam { position: relative; }
+
+.section-seam::before {
+  content: '';
+  position: absolute;
+  z-index: 5;
+  inset-block-start: 0;
+  inset-inline-start: var(--content-pad);
+  width: clamp(4rem, 11vw, 10rem);
+  height: 3px;
+  background: var(--color-caramelo);
 }
 
 /*
@@ -153,17 +175,19 @@ ul {
 }
 
 .section {
-  padding-block: var(--space-2xl);
+  padding-block: clamp(4rem, 6vw, 6.5rem);
 }
 
 .section-heading {
   font-size: var(--fs-800);
+  text-wrap: balance;
 }
 
 .section-intro {
   max-width: 48ch;
   font-size: var(--fs-500);
   color: var(--text-body);
+  line-height: 1.7;
 }
 
 .eyebrow-editorial {
@@ -178,15 +202,34 @@ ul {
 /* Revelado progresivo al hacer scroll: una sola interacción discreta, nunca oculta contenido */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(28px);
   transition:
     opacity var(--duration-slow) var(--ease-editorial),
     transform var(--duration-slow) var(--ease-editorial);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal[data-reveal='scale'] {
+  transform: scale(0.965);
+  transform-origin: center;
+}
+
+.reveal[data-reveal='left'] {
+  transform: translateX(-32px);
+}
+
+.reveal[data-reveal='right'] {
+  transform: translateX(32px);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+@media (max-width: 46rem) {
+  .section { padding-block: clamp(3.25rem, 12vw, 4.5rem); }
+  .section-seam::before { inset-inline-start: var(--content-pad); }
 }
 
 @media (prefers-reduced-motion: reduce) {

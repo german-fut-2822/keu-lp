@@ -74,8 +74,10 @@ interface SucursalItem {
   name: string;
   address: string;
   hours: string;
+  phone: string;
   whatsappKey: LinkKey;
   directionsKey: LinkKey;
+  mapEmbedUrl: string;
 }
 
 interface SucursalesContent {
@@ -213,29 +215,41 @@ export const sucursales: SucursalesContent = {
       name: 'Calzada San Pedro',
       address: 'Calz. Mauricio Fernández Garza 215 Nte., Del Valle, San Pedro Garza García, N.L.',
       hours: 'Horario: 10:00 a 20:00 h',
+      phone: '+52 81 3470 1122',
       whatsappKey: 'sucursal-calzada-san-pedro-whatsapp',
       directionsKey: 'sucursal-calzada-san-pedro-llegar',
+      mapEmbedUrl:
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3015.679877978969!2d-100.3711816254137!3d25.66006357741593!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662bd0a1a0e0c23%3A0xa5a21048c887a0c9!2sMuebles%20KEU%20Calzada%20San%20Pedro!5e1!3m2!1ses!2smx!4v1797879466716!5m2!1ses!2smx',
     },
     {
       name: 'Plaza Lúa',
       address: 'Río Missouri 600, San Pedro Garza García, N.L.',
       hours: 'Horario: 10:00 a 20:00 h',
+      phone: '+52 81 1421 3405',
       whatsappKey: 'sucursal-plaza-lua-whatsapp',
       directionsKey: 'sucursal-plaza-lua-llegar',
+      mapEmbedUrl:
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3015.734242520248!2d-100.3556877254137!3d25.65791347741743!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662bde3072c4475%3A0x8913ccb416719dff!2sMuebles%20KEU%20Plaza%20L%C3%BAa!5e1!3m2!1ses!2smx!4v1797879502386!5m2!1ses!2smx',
     },
     {
       name: 'El Uro',
       address: 'Carretera Nacional 4290, Monterrey, N.L.',
       hours: 'Horario: 10:00 a 20:00 h',
+      phone: '+52 81 3470 1123',
       whatsappKey: 'sucursal-el-uro-whatsapp',
       directionsKey: 'sucursal-el-uro-llegar',
+      mapEmbedUrl:
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3018.060097716116!2d-100.24098952541732!3d25.565768777474958!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662c72a827c69cd%3A0x382431d1170bac74!2sMuebles%20Keu%20El%20Uro!5e1!3m2!1ses!2smx!4v1797879481635!5m2!1ses!2smx',
     },
     {
       name: 'Plaza Sikara',
       address: 'Paseo de los Leones 1001, Monterrey, N.L.',
       hours: 'Horario: 10:00 a 20:00 h',
+      phone: '+52 81 1153 0695',
       whatsappKey: 'sucursal-plaza-sikara-whatsapp',
       directionsKey: 'sucursal-plaza-sikara-llegar',
+      mapEmbedUrl:
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3013.6005802188106!2d-100.41049722541025!3d25.742173477364126!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662972b0668e55f%3A0x61531fac6a467845!2sMuebles%20KEU%20Plaza%20Sikara!5e1!3m2!1ses!2smx!4v1797879520383!5m2!1ses!2smx',
     },
   ],
 };

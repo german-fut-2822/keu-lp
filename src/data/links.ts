@@ -1,16 +1,9 @@
 /**
- * Registro centralizado de destinos de enlace.
+ * Registro centralizado de destinos de conversión.
  *
- * Todos los CTA del Google Sites fuente resuelven, sin excepción, al marcador
- * provisional `http://www` (confirmado inspeccionando el href real de cada
- * enlace). Mientras el cliente no confirme el destino definitivo de cada uno,
- * el valor aquí debe permanecer en `null`: los componentes de la landing
- * interpretan `null` como "pendiente" y renderizan un control deshabilitado,
- * accesible y sin navegación, en vez de inventar una URL.
- *
- * Para activar un enlace: reemplazar su valor `null` por la URL real que
- * entregue el cliente. Ver IMPLEMENTATION_NOTES.md para el detalle de qué
- * debe proporcionar el cliente en cada caso.
+ * Los CTA comerciales abren WhatsApp con un mensaje contextual que identifica
+ * la landing y la intención concreta del visitante. Los CTA "Cómo llegar"
+ * utilizan las URLs de Google Maps confirmadas por el cliente.
  */
 export type LinkKey =
   | 'hero-agenda-visita'
@@ -33,24 +26,51 @@ export type LinkKey =
   | 'proyecto-solicita-cita'
   | 'cierre-agenda-visita';
 
+const whatsappNumber = '528110358412';
+
+const whatsappTo = (number: string, message: string) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+
+const whatsapp = (message: string) => whatsappTo(whatsappNumber, message);
+
+const visitMessage = (source: string) =>
+  whatsapp(
+    `Hola, vengo de ${source} de la landing de Muebles KEU. Me gustaría agendar una visita a uno de sus showrooms.`,
+  );
+
+const collectionMessage = (collection: string) =>
+  whatsapp(
+    `Hola, vengo de la landing de Muebles KEU. Me interesa cotizar muebles de la colección de ${collection}. ¿Me pueden compartir información?`,
+  );
+
+const showroomMessage = (number: string, showroom: string) =>
+  whatsappTo(
+    number,
+    `Hola, vengo de la landing de Muebles KEU. Me gustaría recibir información y agendar una visita en la sucursal ${showroom}.`,
+  );
+
 export const pendingLinks: Record<LinkKey, string | null> = {
-  'hero-agenda-visita': null,
-  'header-agenda-visita': null,
-  'coleccion-salas': null,
-  'coleccion-comedores': null,
-  'coleccion-recamaras': null,
-  'coleccion-sillas': null,
-  'coleccion-ocasional': null,
-  'coleccion-exterior': null,
-  'personaliza-empieza-diseno': null,
-  'sucursal-calzada-san-pedro-whatsapp': null,
-  'sucursal-calzada-san-pedro-llegar': null,
-  'sucursal-plaza-lua-whatsapp': null,
-  'sucursal-plaza-lua-llegar': null,
-  'sucursal-el-uro-whatsapp': null,
-  'sucursal-el-uro-llegar': null,
-  'sucursal-plaza-sikara-whatsapp': null,
-  'sucursal-plaza-sikara-llegar': null,
-  'proyecto-solicita-cita': null,
-  'cierre-agenda-visita': null,
+  'hero-agenda-visita': visitMessage('la sección principal'),
+  'header-agenda-visita': visitMessage('el botón de agenda del menú'),
+  'coleccion-salas': collectionMessage('Salas'),
+  'coleccion-comedores': collectionMessage('Comedores'),
+  'coleccion-recamaras': collectionMessage('Recámaras'),
+  'coleccion-sillas': collectionMessage('Sillas'),
+  'coleccion-ocasional': collectionMessage('Ocasional'),
+  'coleccion-exterior': collectionMessage('Exterior'),
+  'personaliza-empieza-diseno': whatsapp(
+    'Hola, vengo de la landing de Muebles KEU. Me interesa personalizar un comedor o una cama. ¿Podrían asesorarme?',
+  ),
+  'sucursal-calzada-san-pedro-whatsapp': showroomMessage('528134701122', 'Calzada San Pedro'),
+  'sucursal-calzada-san-pedro-llegar': 'https://maps.app.goo.gl/mExYMvFnugpjnGfdA',
+  'sucursal-plaza-lua-whatsapp': showroomMessage('528114213405', 'Plaza Lúa'),
+  'sucursal-plaza-lua-llegar': 'https://maps.app.goo.gl/DKkAZfd916WHedUd7',
+  'sucursal-el-uro-whatsapp': showroomMessage('528134701123', 'El Uro'),
+  'sucursal-el-uro-llegar': 'https://maps.app.goo.gl/RobJ8hksryXB8tjw9',
+  'sucursal-plaza-sikara-whatsapp': showroomMessage('528111530695', 'Plaza Sikara'),
+  'sucursal-plaza-sikara-llegar': 'https://maps.app.goo.gl/oF57JPNmKDNm7MsW7',
+  'proyecto-solicita-cita': whatsapp(
+    'Hola, vengo de la landing de Muebles KEU. Me gustaría solicitar una cita para recibir asesoría en un proyecto de arquitectura, interiorismo, hotelería o desarrollo.',
+  ),
+  'cierre-agenda-visita': visitMessage('la sección final'),
 };

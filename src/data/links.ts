@@ -51,7 +51,7 @@ const showroomMessage = (number: string, showroom: string) =>
 
 export const pendingLinks: Record<LinkKey, string | null> = {
   'hero-agenda-visita': visitMessage('Me interesó su propuesta de muebles de diseño.'),
-  'header-agenda-visita': visitMessage('Seleccioné la opción “Agenda tu visita” del menú.'),
+  'header-agenda-visita': visitMessage('Quiero conocer sus colecciones de muebles.'),
   'coleccion-salas': collectionMessage('Salas'),
   'coleccion-comedores': collectionMessage('Comedores'),
   'coleccion-recamaras': collectionMessage('Recámaras'),

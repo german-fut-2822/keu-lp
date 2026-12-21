@@ -1,15 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../../assets/brand/keu-logo.png';
-import { seleccion, sucursales } from '../../data/landing';
+import { hero, seleccion, sucursales } from '../../data/landing';
 import { pendingLinks } from '../../data/links';
 ---
 
 <footer class="site-footer section-seam">
   <div class="container--wide site-footer__grid">
-    <a href="#top" class="site-footer__brand" aria-label="Muebles KEU — inicio">
-      <Image src={logo} alt="Muebles KEU" width={132} height={76} loading="lazy" />
-    </a>
+    <div class="site-footer__about">
+      <a href="#top" class="site-footer__brand" aria-label="Muebles KEU — inicio">
+        <Image src={logo} alt="Muebles KEU" width={132} height={76} loading="lazy" />
+      </a>
+      <p class="site-footer__kicker">{hero.kicker}</p>
+    </div>
 
     <nav class="site-footer__column" aria-label="Nuestra selección">
       <h2>Nuestra selección</h2>
@@ -43,23 +46,32 @@ import { pendingLinks } from '../../data/links';
       </ul>
     </div>
   </div>
+
+  <div class="container--wide site-footer__bottom">
+    <span>© {new Date().getFullYear()} Muebles KEU. Todos los derechos reservados.</span>
+    <span>Monterrey y San Pedro Garza García, N.L.</span>
+  </div>
 </footer>
 
 <style>
-  .site-footer { background: #ead7c4; color: var(--color-chocolate); padding-block: clamp(3.5rem,5vw,5.5rem); }
+  .site-footer { background: #ead7c4; color: var(--color-chocolate); padding-block: clamp(3.5rem,5vw,5.5rem) 0; }
   .site-footer__grid { display: grid; grid-template-columns: .75fr 1fr 1.35fr 1.15fr; gap: clamp(2rem,4vw,5rem); align-items: start; }
+  .site-footer__about { display: flex; flex-direction: column; gap: var(--space-md); align-items: flex-start; }
   .site-footer__brand { display: inline-flex; width: fit-content; padding: var(--space-sm); border: 1px solid rgba(57,31,15,.16); background: rgba(255,250,243,.38); }
   .site-footer__brand :global(img) { width: 120px; height: auto; }
+  .site-footer__kicker { max-width: 22ch; font-family: var(--font-editorial); font-size: var(--fs-500); font-style: italic; color: var(--color-nogal); }
   .site-footer__column h2 { min-height: 2.7rem; margin: 0 0 var(--space-md); color: var(--color-chocolate); font-family: var(--font-body); font-size: var(--fs-300); letter-spacing: .02em; }
   .site-footer__column ul { display: grid; gap: .75rem; }
   .site-footer__column a { display: flex; flex-direction: column; gap: .18rem; width: fit-content; color: var(--color-nogal); font-size: var(--fs-300); line-height: 1.45; text-decoration: none; border-bottom: 1px solid transparent; transition: color var(--duration-fast) var(--ease-editorial), border-color var(--duration-fast) var(--ease-editorial); }
   .site-footer__column a:hover { color: var(--color-chocolate); border-color: var(--color-caramelo); }
   .site-footer__column a span:last-child { color: var(--color-madera); font-size: var(--fs-200); }
+  .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-top: clamp(2.5rem,4vw,4rem); padding-block: var(--space-md); border-top: 1px solid rgba(57,31,15,.16); color: var(--color-madera); font-size: var(--fs-200); letter-spacing: .02em; }
   @media (max-width: 64rem) {
     .site-footer__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   }
   @media (max-width: 38rem) {
     .site-footer__grid { grid-template-columns: 1fr; gap: var(--space-lg); }
     .site-footer__column h2 { min-height: 0; margin-bottom: var(--space-sm); }
+    .site-footer__bottom { flex-direction: column; gap: .35rem; }
   }
 </style>

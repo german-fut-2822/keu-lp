@@ -1,8 +1,8 @@
 /**
  * Registro centralizado de destinos de conversión.
  *
- * Los CTA comerciales abren WhatsApp con un mensaje contextual que identifica
- * la landing y la intención concreta del visitante. Los CTA "Cómo llegar"
+ * Los CTA comerciales abren WhatsApp con un mensaje natural que identifica
+ * la intención concreta del visitante. Los CTA "Cómo llegar"
  * utilizan las URLs de Google Maps confirmadas por el cliente.
  */
 export type LinkKey =
@@ -35,23 +35,23 @@ const whatsapp = (message: string) => whatsappTo(whatsappNumber, message);
 
 const visitMessage = (source: string) =>
   whatsapp(
-    `Hola, vengo de ${source} de la landing de Muebles KEU. Me gustaría agendar una visita a uno de sus showrooms.`,
+    `Hola, me gustaría agendar una visita a uno de sus showrooms. ${source}`,
   );
 
 const collectionMessage = (collection: string) =>
   whatsapp(
-    `Hola, vengo de la landing de Muebles KEU. Me interesa cotizar muebles de la colección de ${collection}. ¿Me pueden compartir información?`,
+    `Hola, me interesa cotizar muebles de la colección de ${collection}. ¿Me pueden compartir información?`,
   );
 
 const showroomMessage = (number: string, showroom: string) =>
   whatsappTo(
     number,
-    `Hola, vengo de la landing de Muebles KEU. Me gustaría recibir información y agendar una visita en la sucursal ${showroom}.`,
+    `Hola, me gustaría recibir información y agendar una visita en la sucursal ${showroom}.`,
   );
 
 export const pendingLinks: Record<LinkKey, string | null> = {
-  'hero-agenda-visita': visitMessage('la sección principal'),
-  'header-agenda-visita': visitMessage('el botón de agenda del menú'),
+  'hero-agenda-visita': visitMessage('Me interesó su propuesta de muebles de diseño.'),
+  'header-agenda-visita': visitMessage('Seleccioné la opción “Agenda tu visita” del menú.'),
   'coleccion-salas': collectionMessage('Salas'),
   'coleccion-comedores': collectionMessage('Comedores'),
   'coleccion-recamaras': collectionMessage('Recámaras'),
@@ -59,7 +59,7 @@ export const pendingLinks: Record<LinkKey, string | null> = {
   'coleccion-ocasional': collectionMessage('Ocasional'),
   'coleccion-exterior': collectionMessage('Exterior'),
   'personaliza-empieza-diseno': whatsapp(
-    'Hola, vengo de la landing de Muebles KEU. Me interesa personalizar un comedor o una cama. ¿Podrían asesorarme?',
+    'Hola, me interesa personalizar un comedor o una cama. ¿Podrían asesorarme con las opciones disponibles?',
   ),
   'sucursal-calzada-san-pedro-whatsapp': showroomMessage('528134701122', 'Calzada San Pedro'),
   'sucursal-calzada-san-pedro-llegar': 'https://maps.app.goo.gl/mExYMvFnugpjnGfdA',
@@ -70,7 +70,7 @@ export const pendingLinks: Record<LinkKey, string | null> = {
   'sucursal-plaza-sikara-whatsapp': showroomMessage('528111530695', 'Plaza Sikara'),
   'sucursal-plaza-sikara-llegar': 'https://maps.app.goo.gl/oF57JPNmKDNm7MsW7',
   'proyecto-solicita-cita': whatsapp(
-    'Hola, vengo de la landing de Muebles KEU. Me gustaría solicitar una cita para recibir asesoría en un proyecto de arquitectura, interiorismo, hotelería o desarrollo.',
+    'Hola, me gustaría solicitar una cita para recibir asesoría en un proyecto de arquitectura, interiorismo, hotelería o desarrollo.',
   ),
-  'cierre-agenda-visita': visitMessage('la sección final'),
+  'cierre-agenda-visita': visitMessage('Quiero conocer y recorrer la colección de Muebles KEU.'),
 };

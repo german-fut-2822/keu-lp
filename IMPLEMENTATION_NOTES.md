@@ -46,8 +46,8 @@
 ## 3. Enlaces de conversión confirmados
 
 Los CTA generales se conectaron al WhatsApp `+52 81 1035 8412` mediante `wa.me`. Cada enlace incluye
-un mensaje precargado que identifica la landing de Muebles KEU y conserva el contexto del clic:
-visita general, colección específica, personalización o proyecto profesional.
+un mensaje precargado natural, sin mencionar la landing, que conserva el contexto del clic: visita
+general, colección específica, personalización o proyecto profesional.
 
 Los CTA de cada showroom utilizan su número directo: Calzada San Pedro (`+52 81 3470 1122`), El Uro
 (`+52 81 3470 1123`), Plaza Lúa (`+52 81 1421 3405`) y Plaza Sikara (`+52 81 1153 0695`). El mensaje

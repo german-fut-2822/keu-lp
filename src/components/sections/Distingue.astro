@@ -13,7 +13,6 @@ import { distingue } from '../../data/landing';
       {
         distingue.items.map((item, index) => (
           <li class="distingue__item reveal" style={`--delay: ${index * 90}ms`}>
-            <span class="distingue__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <span class="distingue__icon" aria-hidden="true">
               {index === 0 && (
                 <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17Z"/></svg>
@@ -42,11 +41,7 @@ import { distingue } from '../../data/landing';
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background:
-      linear-gradient(rgba(247,231,215,.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(247,231,215,.035) 1px, transparent 1px),
-      var(--color-grafito);
-    background-size: 5rem 5rem;
+    background: var(--color-grafito);
     padding-block: clamp(4rem, 6vw, 6.5rem);
   }
 
@@ -84,15 +79,13 @@ import { distingue } from '../../data/landing';
   .distingue__item {
     min-height: 19rem;
     padding: clamp(1.35rem,2.2vw,2.25rem);
-    border: 1px solid var(--border-hairline-on-dark);
     background: rgba(247,231,215,.035);
     backdrop-filter: blur(6px);
-    transition: transform var(--duration-base) var(--ease-editorial), background var(--duration-base) var(--ease-editorial), border-color var(--duration-base) var(--ease-editorial);
+    transition: transform var(--duration-base) var(--ease-editorial), background var(--duration-base) var(--ease-editorial);
     transition-delay: var(--delay);
   }
 
-  .distingue__item:hover { transform: translateY(-10px); background: rgba(173,124,90,.12); border-color: rgba(201,151,114,.55); }
-  .distingue__number { display: block; color: var(--color-caramelo); font-size: var(--fs-200); letter-spacing: .18em; margin-bottom: var(--space-lg); }
+  .distingue__item:hover { transform: translateY(-10px); background: rgba(173,124,90,.12); }
 
   .distingue__icon {
     width: clamp(4.75rem, 6vw, 5.75rem);

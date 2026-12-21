@@ -29,14 +29,16 @@ import { sucursales } from '../../data/landing';
             ></iframe>
           </figure>
           <div class="location-card__body">
-            <span class="location-card__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <h3 class="location-card__name">{item.name}</h3>
             <p class="location-card__address">{item.address}</p>
             <p class="location-card__hours">{item.hours}</p>
             <a class="location-card__phone" href={`tel:${item.phone.replace(/\s/g, '')}`}>{item.phone}</a>
             <div class="location-card__actions">
+              <Cta linkKey={item.directionsKey} variant="inline">
+                <svg class="location-card__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
+                Cómo llegar
+              </Cta>
               <Cta linkKey={item.whatsappKey} variant="outline">Contactar WhatsApp</Cta>
-              <Cta linkKey={item.directionsKey} variant="inline">Cómo llegar</Cta>
             </div>
           </div>
         </li>
@@ -46,7 +48,7 @@ import { sucursales } from '../../data/landing';
 </section>
 
 <style>
-  .sucursales { background: linear-gradient(135deg, #242321, var(--color-grafito) 58%, #201b18); }
+  .sucursales { background: linear-gradient(135deg, #2b160b, var(--color-chocolate) 55%, #1c0d05); }
   .sucursales__intro { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: var(--space-xl); margin-bottom: var(--space-lg); }
   .sucursales__intro > div { display: flex; flex-direction: column; gap: var(--space-sm); }
   .sucursales .section-heading { max-width: 20ch; color: var(--color-lino); }
@@ -55,18 +57,18 @@ import { sucursales } from '../../data/landing';
   .sucursales__eyebrow::after { content: ''; width: 4rem; height: 1px; background: currentColor; }
 
   .location-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-sm); }
-  .location-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--border-hairline-on-dark); background: rgba(247,231,215,.045); transition: transform var(--duration-base) var(--ease-editorial), border-color var(--duration-base) var(--ease-editorial), background var(--duration-base) var(--ease-editorial); }
-  .location-card:hover { transform: translateY(-6px); border-color: rgba(201,151,114,.62); background: rgba(173,124,90,.1); }
-  .location-card__map { position: relative; width: 100%; aspect-ratio: 4 / 3; margin: 0; overflow: hidden; border-bottom: 1px solid var(--border-hairline-on-dark); background: #171717; }
+  .location-card { min-width: 0; display: flex; flex-direction: column; background: rgba(247,231,215,.045); transition: transform var(--duration-base) var(--ease-editorial), background var(--duration-base) var(--ease-editorial); }
+  .location-card:hover { transform: translateY(-6px); background: rgba(173,124,90,.1); }
+  .location-card__map { position: relative; width: 100%; aspect-ratio: 4 / 3; margin: 0; overflow: hidden; background: #171717; }
   .location-card__map::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(247,231,215,.08); }
   .location-card__map iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.78) sepia(.08); }
   .location-card__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem,2vw,2rem); }
-  .location-card__number { color: var(--color-piedra); font-size: var(--fs-200); letter-spacing: .18em; }
-  .location-card__name { margin-top: var(--space-sm); color: var(--color-caramelo); font-family: var(--font-editorial); font-style: italic; font-size: clamp(1.65rem,2vw,2.25rem); }
+  .location-card__name { color: var(--color-caramelo); font-family: var(--font-editorial); font-style: italic; font-size: clamp(1.65rem,2vw,2.25rem); }
   .location-card__address { margin-top: var(--space-sm); color: #ead5c1; font-size: var(--fs-300); line-height: 1.6; }
   .location-card__hours { margin-top: var(--space-xs); color: #beb3aa; font-size: var(--fs-300); }
   .location-card__phone { margin-top: .4rem; color: var(--color-arena); font-size: var(--fs-300); text-decoration: none; border-bottom: 1px solid transparent; }
   .location-card__phone:hover { border-color: currentColor; }
+  .location-card__pin { width: .95em; height: .95em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .location-card__actions { width: 100%; margin-top: auto; padding-top: var(--space-md); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); color: var(--color-lino); }
   .sucursales :global(.cta--outline) { width: 100%; justify-content: center; border-color: var(--border-hairline-on-dark); color: var(--color-lino); }
   .sucursales :global(.cta--inline) { color: #d7c0ac; }

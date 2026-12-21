@@ -33,11 +33,11 @@ import { sucursales } from '../../data/landing';
             <p class="location-card__address">{item.address}</p>
             <p class="location-card__hours">{item.hours}</p>
             <a class="location-card__phone" href={`tel:${item.phone.replace(/\s/g, '')}`}>{item.phone}</a>
+            <Cta linkKey={item.directionsKey} variant="inline" class="location-card__directions">
+              <svg class="location-card__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
+              Cómo llegar
+            </Cta>
             <div class="location-card__actions">
-              <Cta linkKey={item.directionsKey} variant="inline">
-                <svg class="location-card__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
-                Cómo llegar
-              </Cta>
               <Cta linkKey={item.whatsappKey} variant="outline">Contactar WhatsApp</Cta>
             </div>
           </div>
@@ -69,6 +69,7 @@ import { sucursales } from '../../data/landing';
   .location-card__phone { margin-top: .4rem; color: var(--color-arena); font-size: var(--fs-300); text-decoration: none; border-bottom: 1px solid transparent; }
   .location-card__phone:hover { border-color: currentColor; }
   .location-card__pin { width: .95em; height: .95em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sucursales :global(.location-card__directions) { margin-top: var(--space-sm); }
   .location-card__actions { width: 100%; margin-top: auto; padding-top: var(--space-md); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); color: var(--color-lino); }
   .sucursales :global(.cta--outline) { width: 100%; justify-content: center; border-color: var(--border-hairline-on-dark); color: var(--color-lino); }
   .sucursales :global(.cta--inline) { color: #d7c0ac; }

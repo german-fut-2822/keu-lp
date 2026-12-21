@@ -160,3 +160,26 @@ CTA de texto. Todo respeta `prefers-reduced-motion`.
 - No se incluyó una fotografía real de fachada/showroom de ninguna sucursal (no se encontró ninguna
   en las fuentes autorizadas); la sección de sucursales se resolvió como directorio editorial
   (tipografía + jerarquía) en vez de tarjetas con imagen de fachada inventada.
+
+## 10. Carrusel del hero y fondos de producto (ronda 4)
+
+A petición del cliente (referencia visual: hero de `dkassa.com.mx`):
+
+- **Hero**: pasó de layout partido (texto a la izquierda, foto a la derecha) a un carrusel de
+  fotografía a pantalla completa con el texto centrado encima (kicker, encabezado, párrafo y CTA
+  sin cambios, siguen coincidiendo con `CONTENT_LOCK.md`). Reutiliza 4 fotos ya existentes en el
+  repositorio (`hero-sala`, `coleccion-salas`, `coleccion-comedores`, `personaliza-cama`; ver
+  `ASSET_SOURCES.md`), ninguna nueva. Las fotos del carrusel son decorativas (`alt=""`): el mensaje
+  lo llevan el encabezado y el párrafo, no cada imagen suelta. Autoplay cada 6.5s, flechas y
+  paginación por puntos, pausa al pasar el cursor o al enfocar con teclado, y sin autoplay bajo
+  `prefers-reduced-motion` (controles manuales siguen activos). Sin JavaScript se ve la primera
+  foto fija, sin contenido oculto.
+  - Esto reabre, de forma deliberada y a petición expresa del cliente, la decisión de la ronda 2 de
+    usar "un único momento de animación orquestada en el hero": ya no aplica, el hero ahora es un
+    carrusel continuo.
+- **Nuestra selección → Sillas y Exterior**: son las dos únicas fotos de catálogo recortadas en
+  estudio (fondo blanco plano), a diferencia de las otras cuatro que son ambientes completos.
+  Se les agregó un fondo propio con los colores de marca (degradado Caramelo→Nogal para Sillas,
+  Lino→Arena→Piedra para Exterior) y el blanco del recorte se funde con ese fondo vía
+  `mix-blend-mode: multiply` (sin generar ni editar fotografía, solo tratamiento CSS), para que el
+  producto no quede sobre un rectángulo blanco ajeno al resto del mosaico.

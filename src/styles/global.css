@@ -105,8 +105,51 @@ ul {
 :focus-visible {
   outline: 2px solid var(--color-lino);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--color-chocolate);
+  box-shadow: 0 0 0 4px var(--color-grafito);
   border-radius: var(--radius-sm);
+}
+
+/* Costura de acento entre secciones: el único hilo de color vivo que recorre
+   toda la página y marca cada cambio de tono. */
+.section-seam {
+  border-top: 3px solid var(--color-caramelo);
+}
+
+/*
+  Mira de precisión: 4 escuadras que se dibujan en las esquinas al pasar el
+  cursor o dar foco, en vez de un marco cerrado. Es el gesto "futurista"
+  recurrente de la página (instrumento técnico, no neón), aplicado siempre
+  del mismo modo para que lea como una firma, no como un efecto suelto.
+*/
+.reticle {
+  position: relative;
+}
+
+.reticle::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity var(--duration-base) var(--ease-editorial),
+    inset var(--duration-base) var(--ease-editorial);
+  background:
+    linear-gradient(var(--color-caramelo), var(--color-caramelo)) top left / 16px 2px no-repeat,
+    linear-gradient(var(--color-caramelo), var(--color-caramelo)) top left / 2px 16px no-repeat,
+    linear-gradient(var(--color-caramelo), var(--color-caramelo)) top right / 16px 2px no-repeat,
+    linear-gradient(var(--color-caramelo), var(--color-caramelo)) top right / 2px 16px no-repeat,
+    linear-gradient(var(--color-caramelo), var(--color-caramelo)) bottom left / 16px 2px no-repeat,
+    linear-gradient(var(--color-caramelo), var(--color-caramelo)) bottom left / 2px 16px no-repeat,
+    linear-gradient(var(--color-caramelo), var(--color-caramelo)) bottom right / 16px 2px no-repeat,
+    linear-gradient(var(--color-caramelo), var(--color-caramelo)) bottom right / 2px 16px no-repeat;
+}
+
+.reticle:hover::before,
+.reticle:focus-within::before {
+  opacity: 1;
+  inset: 10px;
 }
 
 .section {
@@ -157,4 +200,8 @@ ul {
 .no-js .reveal {
   opacity: 1;
   transform: none;
+}
+
+.no-js .reveal-wipe {
+  transform: scaleX(0);
 }

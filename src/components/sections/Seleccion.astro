@@ -7,14 +7,14 @@ const lead = seleccion.items.find((item) => item.featured)!;
 const rest = seleccion.items.filter((item) => !item.featured);
 ---
 
-<section class="seleccion section" id="seleccion">
+<section class="seleccion section section-seam" id="seleccion">
   <div class="container">
     <div class="seleccion__intro reveal">
       <h2 class="section-heading">{seleccion.heading}</h2>
       <p class="section-intro">{seleccion.paragraph}</p>
     </div>
 
-    <article class="tile tile--lead reveal">
+    <article class="tile tile--lead reticle reveal">
       <Image
         src={lead.image}
         alt={lead.imageAlt}
@@ -34,7 +34,7 @@ const rest = seleccion.items.filter((item) => !item.featured);
     <ul class="tile-row">
       {
         rest.map((item) => (
-          <li class="tile reveal">
+          <li class="tile reticle reveal">
             <Image
               src={item.image}
               alt={item.imageAlt}
@@ -89,7 +89,17 @@ const rest = seleccion.items.filter((item) => !item.featured);
   .tile__scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, rgba(41, 27, 15, 0.82) 0%, rgba(41, 27, 15, 0) 52%);
+    background: linear-gradient(0deg, rgba(var(--scrim-rgb), 0.85) 0%, rgba(var(--scrim-rgb), 0) 52%);
+    transition: background-color var(--duration-base) var(--ease-editorial);
+  }
+
+  .tile:hover .tile__scrim {
+    background: linear-gradient(
+      0deg,
+      rgba(var(--scrim-rgb), 0.78) 0%,
+      rgba(173, 124, 90, 0.22) 52%,
+      rgba(173, 124, 90, 0) 100%
+    );
   }
 
   .tile__body {
@@ -122,6 +132,7 @@ const rest = seleccion.items.filter((item) => !item.featured);
 
   .tile--lead {
     aspect-ratio: 16 / 7;
+    min-height: 60svh;
     margin-bottom: 2px;
   }
 
@@ -152,6 +163,7 @@ const rest = seleccion.items.filter((item) => !item.featured);
   @media (max-width: 46rem) {
     .tile--lead {
       aspect-ratio: 4 / 5;
+      min-height: auto;
     }
     .tile-row {
       grid-template-columns: 1fr;

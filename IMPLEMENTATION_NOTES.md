@@ -121,7 +121,35 @@ npx astro build    # build de producción exitoso
 - Ningún recurso local falta; todas las imágenes referenciadas en `src/data/landing.ts` existen en
   `src/assets/`.
 
-## 7. Limitaciones conocidas
+## 7. Revisión de dirección visual (ronda 2)
+
+A petición del cliente, se redujo la paleta operativa a 3 colores con roles fijos (el resto de la
+línea gráfica queda en papeles de apoyo bien definidos, no como fondos protagonistas):
+
+- **Lino** — base/lienzo de las secciones claras.
+- **Grafito** — contraste: fondo de las secciones oscuras y de todo scrim sobre fotografía (antes
+  se usaba un scrim con tinte café/chocolate; ahora es un negro mineral frío, sin "blur café").
+- **Caramelo** — acento vivo único: todos los CTA sólidos, estados hover/foco, la banda completa
+  de "Lo que nos distingue" y una costura de 3px entre cada cambio de sección.
+
+Secciones alternadas para que ninguna comparta tono con la contigua: Hero (oscuro, foto) →
+Nuestra selección (claro) → Lo que nos distingue (acento Caramelo, con una animación de "wipe"
+de entrada) → Personaliza (claro, con divisor Caramelo entre las dos imágenes) → Sucursales
+(oscuro, Grafito) → Acompañamos tu proyecto (claro, con regla vertical Caramelo) → Cierre (oscuro,
+foto) → Footer (claro).
+
+Logotipo: se eliminaron las "placas" sólidas que lo mostraban como un rectángulo sobrepuesto sobre
+la fotografía o el fondo oscuro. El header ahora es una barra translúcida (vidrio esmerilado)
+persistente de principio a fin, así el logo original siempre se apoya en una superficie clara
+continua. El footer pasó de fondo oscuro a fondo Lino, por lo que el logo se apoya ahí de forma
+natural, sin ninguna placa.
+
+Microinteracciones añadidas (sin bloquear el contenido ni distraer del CTA): marco Caramelo al
+pasar el cursor sobre cada tarjeta del mosaico, fila de sucursal que se ilumina con un borde
+Caramelo al pasar el cursor, zoom suave en imágenes al pasar el cursor, nudge horizontal en los
+CTA de texto. Todo respeta `prefers-reduced-motion`.
+
+## 8. Limitaciones conocidas
 
 - Los 18 destinos de CTA están pendientes de confirmación del cliente (sección 3); hasta entonces
   son controles deshabilitados, no enlaces reales.

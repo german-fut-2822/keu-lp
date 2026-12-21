@@ -4,9 +4,9 @@ import Cta from '../ui/Cta.astro';
 import { proyecto } from '../../data/landing';
 ---
 
-<section class="proyecto section" id="proyecto">
+<section class="proyecto section section-seam" id="proyecto">
   <div class="container proyecto__grid reveal">
-    <figure class="proyecto__figure">
+    <figure class="proyecto__figure reticle">
       <Image
         src={proyecto.image}
         alt={proyecto.imageAlt}
@@ -32,6 +32,7 @@ import { proyecto } from '../../data/landing';
   }
 
   .proyecto__figure {
+    position: relative;
     margin: 0;
     aspect-ratio: 4 / 5;
     overflow: hidden;
@@ -41,13 +42,21 @@ import { proyecto } from '../../data/landing';
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-editorial);
+  }
+
+  .proyecto__figure:hover :global(img) {
+    transform: scale(1.035);
   }
 
   .proyecto__copy {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-sm);
+    padding-inline-start: var(--space-lg);
+    border-inline-start: 3px solid var(--color-caramelo);
   }
 
   @media (max-width: 56rem) {
@@ -56,6 +65,10 @@ import { proyecto } from '../../data/landing';
     }
     .proyecto__figure {
       aspect-ratio: 16 / 10;
+    }
+    .proyecto__copy {
+      padding-inline-start: var(--space-sm);
+      border-inline-start-width: 2px;
     }
   }
 </style>

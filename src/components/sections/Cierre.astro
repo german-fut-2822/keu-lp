@@ -39,8 +39,18 @@ import { cierre } from '../../data/landing';
   .cierre__scrim {
     position: absolute;
     inset: 0;
-    background: rgba(41, 27, 15, 0.72);
+    background: rgba(var(--scrim-rgb), 0.74);
     z-index: -1;
+  }
+
+  .cierre::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 3px;
+    background: var(--color-caramelo);
+    z-index: 1;
   }
 
   .cierre__content {

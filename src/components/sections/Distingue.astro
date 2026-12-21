@@ -2,10 +2,11 @@
 import { distingue } from '../../data/landing';
 ---
 
-<section class="distingue section" aria-labelledby="distingue-heading">
-  <div class="container">
-    <h2 id="distingue-heading" class="section-heading reveal">{distingue.heading}</h2>
-    <ul class="distingue__list reveal">
+<section class="distingue" aria-labelledby="distingue-heading">
+  <div class="distingue__wipe reveal-wipe" aria-hidden="true"></div>
+  <div class="container distingue__inner">
+    <h2 id="distingue-heading" class="section-heading">{distingue.heading}</h2>
+    <ul class="distingue__list">
       {
         distingue.items.map((item) => (
           <li class="distingue__item">
@@ -19,6 +20,45 @@ import { distingue } from '../../data/landing';
 </section>
 
 <style>
+  .distingue {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-caramelo);
+    padding-block: var(--space-2xl);
+  }
+
+  .distingue__wipe {
+    position: absolute;
+    inset: 0;
+    background: var(--color-grafito);
+    transform-origin: right center;
+    transform: scaleX(1);
+    transition: transform 900ms var(--ease-editorial);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .distingue__wipe.is-visible {
+    transform: scaleX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .distingue__wipe {
+      transition: none;
+      transform: scaleX(0);
+    }
+  }
+
+  .distingue__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .distingue .section-heading {
+    color: var(--text-heading-on-accent);
+  }
+
   .distingue__list {
     margin-top: var(--space-lg);
     display: grid;
@@ -28,8 +68,8 @@ import { distingue } from '../../data/landing';
   .distingue__item {
     padding-block: var(--space-sm);
     padding-inline: var(--space-md);
-    border-top: 1px solid var(--border-hairline);
-    border-inline-start: 1px solid var(--border-hairline);
+    border-top: 1px solid var(--border-hairline-on-accent);
+    border-inline-start: 1px solid var(--border-hairline-on-accent);
   }
 
   .distingue__item:first-child {
@@ -40,11 +80,12 @@ import { distingue } from '../../data/landing';
   .distingue__title {
     font-size: var(--fs-600);
     margin-bottom: var(--space-2xs);
+    color: var(--text-heading-on-accent);
   }
 
   .distingue__description {
     font-size: var(--fs-300);
-    color: var(--text-muted);
+    color: var(--text-on-accent);
   }
 
   @media (max-width: 56rem) {
@@ -56,12 +97,12 @@ import { distingue } from '../../data/landing';
       padding-inline-start: 0;
     }
     .distingue__item:nth-child(even) {
-      border-inline-start: 1px solid var(--border-hairline);
+      border-inline-start: 1px solid var(--border-hairline-on-accent);
       padding-inline-start: var(--space-md);
     }
     .distingue__item:nth-child(3),
     .distingue__item:nth-child(4) {
-      border-top: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-hairline-on-accent);
     }
   }
 

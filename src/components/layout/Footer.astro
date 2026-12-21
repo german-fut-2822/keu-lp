@@ -3,11 +3,9 @@ import { Image } from 'astro:assets';
 import logo from '../../assets/brand/keu-logo.png';
 ---
 
-<footer class="site-footer">
+<footer class="site-footer section-seam">
   <div class="container site-footer__inner">
-    <span class="site-footer__plate">
-      <Image src={logo} alt="Muebles KEU" width={100} height={57} loading="lazy" />
-    </span>
+    <Image src={logo} alt="Muebles KEU" width={104} height={60} loading="lazy" />
     <nav class="site-footer__nav" aria-label="Secciones de la página">
       <a href="#seleccion">Nuestra selección</a>
       <a href="#sucursales">Sucursales</a>
@@ -18,8 +16,8 @@ import logo from '../../assets/brand/keu-logo.png';
 
 <style>
   .site-footer {
-    background: var(--color-grafito);
-    color: var(--color-lino);
+    background: var(--color-lino);
+    color: var(--text-body);
     padding-block: var(--space-lg);
   }
 
@@ -31,17 +29,6 @@ import logo from '../../assets/brand/keu-logo.png';
     gap: var(--space-md);
   }
 
-  .site-footer__plate {
-    display: inline-flex;
-    background: var(--color-lino);
-    padding: 0.55rem 0.9rem;
-    border-radius: var(--radius-sm);
-  }
-
-  .site-footer__plate :global(img) {
-    display: block;
-  }
-
   .site-footer__nav {
     display: flex;
     gap: var(--space-md);
@@ -50,13 +37,13 @@ import logo from '../../assets/brand/keu-logo.png';
 
   .site-footer__nav a {
     text-decoration: none;
-    color: var(--text-on-dark-muted);
+    color: var(--text-body);
     border-bottom: 1px solid transparent;
     transition: color var(--duration-fast) var(--ease-editorial), border-color var(--duration-fast) var(--ease-editorial);
   }
 
   .site-footer__nav a:hover {
-    color: var(--color-lino);
+    color: var(--color-caramelo);
     border-color: currentColor;
   }
 </style>

@@ -13,19 +13,37 @@
   --color-piedra: #908e8c;
   --color-lino: #f7e7d7;
 
-  /* Roles semánticos */
+  /*
+    Sistema de 3 colores con roles fijos (máximo de la línea gráfica a
+    explotar con contraste, el resto queda subordinado a un papel de apoyo):
+    - BASE   → Lino: lienzo de las secciones claras.
+    - CONTRASTE → Grafito: lienzo de las secciones oscuras y de todo scrim
+      sobre fotografía (ya no un lavado café, sino un negro mineral frío).
+    - ACENTO → Caramelo: el único color vivo que aparece en CTAs, estados
+      hover/foco, la banda de "Lo que nos distingue" y las costuras entre
+      secciones. Si algo debe llamar la atención, es Caramelo.
+    El resto de la paleta (Nogal, Madera, Piedra, Arena, Chocolate) queda en
+    roles de apoyo bien definidos: texto, hover-darken y líneas, nunca como
+    fondo protagonista de una sección.
+  */
   --bg-page: var(--color-lino);
   --bg-surface: #fffaf3;
   --bg-dark: var(--color-grafito);
-  --bg-chocolate: var(--color-chocolate);
+  --bg-accent: var(--color-caramelo);
   --text-heading: var(--color-chocolate);
+  --text-heading-on-dark: var(--color-lino);
+  --text-heading-on-accent: var(--color-grafito);
   --text-body: var(--color-nogal);
   --text-muted: var(--color-madera);
-  --text-on-dark: var(--color-lino);
-  --text-on-dark-muted: var(--color-arena);
+  --text-on-dark: var(--color-arena);
+  --text-on-dark-muted: var(--color-piedra);
+  --text-on-accent: var(--color-nogal);
   --border-hairline: rgba(41, 41, 41, 0.14);
-  --border-hairline-on-dark: rgba(247, 231, 215, 0.22);
+  --border-hairline-on-dark: rgba(247, 231, 215, 0.2);
+  --border-hairline-on-accent: rgba(41, 41, 41, 0.22);
   --accent: var(--color-caramelo);
+  --accent-wash: rgba(173, 124, 90, 0.16);
+  --scrim-rgb: 41, 41, 41;
 
   /* Tipografía */
   --font-display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;

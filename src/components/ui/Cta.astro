@@ -47,11 +47,12 @@ const classes = `cta cta--${variant} ${className}`.trim();
 
   .cta--solid {
     padding: 0.9rem 1.75rem;
-    background: var(--color-chocolate);
-    color: var(--color-lino);
+    background: var(--color-caramelo);
+    color: var(--color-grafito);
   }
   .cta--solid:hover {
     background: var(--color-nogal);
+    color: var(--color-lino);
   }
 
   .cta--outline {
@@ -61,7 +62,9 @@ const classes = `cta cta--${variant} ${className}`.trim();
     color: inherit;
   }
   .cta--outline:hover {
-    background: rgba(247, 231, 215, 0.12);
+    background: var(--accent-wash);
+    border-color: var(--color-caramelo);
+    color: var(--color-caramelo);
   }
 
   .cta--inline {
@@ -69,9 +72,13 @@ const classes = `cta cta--${variant} ${className}`.trim();
     background: none;
     color: inherit;
     font-weight: 600;
+    transition:
+      color var(--duration-fast) var(--ease-editorial),
+      transform var(--duration-fast) var(--ease-editorial);
   }
   .cta--inline:hover {
     color: var(--color-caramelo);
+    transform: translateX(3px);
   }
 
   button.cta[aria-disabled='true'] {
@@ -79,11 +86,13 @@ const classes = `cta cta--${variant} ${className}`.trim();
     opacity: 0.55;
   }
   button.cta[aria-disabled='true']:hover {
-    background: var(--color-chocolate);
-    color: var(--color-lino);
+    background: var(--color-caramelo);
+    color: var(--color-grafito);
   }
   .cta--outline[aria-disabled='true']:hover {
     background: transparent;
+    border-color: currentColor;
+    color: inherit;
   }
   .cta--inline[aria-disabled='true']:hover {
     color: inherit;

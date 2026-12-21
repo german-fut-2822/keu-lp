@@ -15,7 +15,14 @@ import { hero } from '../../data/landing';
     class="hero__image"
   />
   <div class="hero__scrim" aria-hidden="true"></div>
+  <p class="hero__watermark" aria-hidden="true">KEU</p>
   <div class="container hero__content">
+    <svg class="hero__ruler" viewBox="0 0 220 16" aria-hidden="true">
+      <line x1="0" y1="8" x2="220" y2="8" />
+      {Array.from({ length: 23 }).map((_, i) => (
+        <line x1={i * 10} y1={i % 2 === 0 ? 2 : 5} x2={i * 10} y2={i % 2 === 0 ? 14 : 11} />
+      ))}
+    </svg>
     <p class="hero__kicker">{hero.kicker}</p>
     <h1 class="hero__heading">{hero.heading}</h1>
     <p class="hero__paragraph">{hero.paragraph}</p>
@@ -47,17 +54,58 @@ import { hero } from '../../data/landing';
     inset: 0;
     background: linear-gradient(
       100deg,
-      rgba(41, 27, 15, 0.92) 0%,
-      rgba(41, 27, 15, 0.68) 32%,
-      rgba(41, 27, 15, 0.22) 58%,
-      rgba(41, 27, 15, 0.12) 100%
+      rgba(var(--scrim-rgb), 0.9) 0%,
+      rgba(var(--scrim-rgb), 0.62) 32%,
+      rgba(var(--scrim-rgb), 0.16) 58%,
+      rgba(var(--scrim-rgb), 0.06) 100%
     );
+  }
+
+  .hero__scrim::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--color-caramelo);
+  }
+
+  .hero__watermark {
+    position: absolute;
+    inset-block-end: -2vw;
+    inset-inline-end: -1vw;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: min(42vw, 34rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--color-lino);
+    opacity: 0.08;
+    pointer-events: none;
+    user-select: none;
   }
 
   .hero__content {
     position: relative;
     padding-block: var(--space-xl) var(--space-2xl);
     max-width: 44rem;
+  }
+
+  .hero__ruler {
+    display: block;
+    width: 11rem;
+    height: 0.8rem;
+    margin-bottom: var(--space-sm);
+    overflow: visible;
+    opacity: 0;
+    animation: hero-rise var(--duration-slow) var(--ease-editorial) 40ms forwards;
+  }
+
+  .hero__ruler line {
+    stroke: var(--color-caramelo);
+    stroke-width: 1;
   }
 
   .hero__kicker {
@@ -106,6 +154,7 @@ import { hero } from '../../data/landing';
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hero__ruler,
     .hero__kicker,
     .hero__heading,
     .hero__paragraph,
@@ -126,9 +175,9 @@ import { hero } from '../../data/landing';
     .hero__scrim {
       background: linear-gradient(
         185deg,
-        rgba(41, 27, 15, 0.2) 0%,
-        rgba(41, 27, 15, 0.72) 55%,
-        rgba(41, 27, 15, 0.94) 100%
+        rgba(var(--scrim-rgb), 0.15) 0%,
+        rgba(var(--scrim-rgb), 0.74) 55%,
+        rgba(var(--scrim-rgb), 0.95) 100%
       );
     }
   }

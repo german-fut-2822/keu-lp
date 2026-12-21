@@ -3,7 +3,7 @@ import Cta from '../ui/Cta.astro';
 import { sucursales } from '../../data/landing';
 ---
 
-<section class="sucursales section" id="sucursales">
+<section class="sucursales section section-seam" id="sucursales">
   <div class="container">
     <div class="sucursales__intro reveal">
       <h2 class="section-heading">{sucursales.heading}</h2>
@@ -33,6 +33,19 @@ import { sucursales } from '../../data/landing';
 </section>
 
 <style>
+  .sucursales {
+    background: var(--color-grafito);
+  }
+
+  .sucursales .section-heading,
+  .sucursales .section-intro {
+    color: var(--text-heading-on-dark);
+  }
+
+  .sucursales .section-intro {
+    color: var(--text-on-dark);
+  }
+
   .sucursales__intro {
     margin-bottom: var(--space-lg);
     display: flex;
@@ -41,7 +54,7 @@ import { sucursales } from '../../data/landing';
   }
 
   .sucursales__list {
-    border-top: 1px solid var(--border-hairline);
+    border-top: 1px solid var(--border-hairline-on-dark);
   }
 
   .sucursales__item {
@@ -51,7 +64,19 @@ import { sucursales } from '../../data/landing';
     align-items: center;
     column-gap: var(--space-md);
     padding-block: var(--space-md);
-    border-bottom: 1px solid var(--border-hairline);
+    padding-inline-start: var(--space-sm);
+    border-bottom: 1px solid var(--border-hairline-on-dark);
+    border-inline-start: 2px solid transparent;
+    transition:
+      border-color var(--duration-base) var(--ease-editorial),
+      background-color var(--duration-base) var(--ease-editorial),
+      padding-inline-start var(--duration-base) var(--ease-editorial);
+  }
+
+  .sucursales__item:hover {
+    border-inline-start-color: var(--color-caramelo);
+    background: rgba(173, 124, 90, 0.08);
+    padding-inline-start: var(--space-md);
   }
 
   .sucursales__name {
@@ -59,17 +84,17 @@ import { sucursales } from '../../data/landing';
     font-style: italic;
     font-weight: 600;
     font-size: var(--fs-700);
-    color: var(--text-heading);
+    color: var(--color-caramelo);
   }
 
   .sucursales__address {
     font-size: var(--fs-300);
-    color: var(--text-body);
+    color: var(--text-on-dark);
   }
 
   .sucursales__hours {
     font-size: var(--fs-300);
-    color: var(--text-muted);
+    color: var(--text-on-dark-muted);
     grid-column: 1;
   }
 
@@ -79,12 +104,24 @@ import { sucursales } from '../../data/landing';
     flex-direction: column;
     align-items: flex-end;
     gap: var(--space-xs);
+    color: var(--text-heading-on-dark);
+  }
+
+  .sucursales :global(.cta--outline) {
+    border-color: var(--border-hairline-on-dark);
+    color: var(--text-heading-on-dark);
+  }
+
+  .sucursales :global(.cta--inline) {
+    color: var(--text-on-dark);
   }
 
   @media (max-width: 56rem) {
-    .sucursales__item {
+    .sucursales__item,
+    .sucursales__item:hover {
       grid-template-columns: 1fr;
       row-gap: var(--space-2xs);
+      padding-inline-start: var(--space-sm);
     }
     .sucursales__hours {
       grid-column: 1;

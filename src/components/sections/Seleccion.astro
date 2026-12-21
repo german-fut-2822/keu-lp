@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import Cta from '../ui/Cta.astro';
+import { seleccion } from '../../data/landing';
+
+const lead = seleccion.items.find((item) => item.featured)!;
+const rest = seleccion.items.filter((item) => !item.featured);
+---
+
+<section class="seleccion section" id="seleccion">
+  <div class="container">
+    <div class="seleccion__intro reveal">
+      <h2 class="section-heading">{seleccion.heading}</h2>
+      <p class="section-intro">{seleccion.paragraph}</p>
+    </div>
+
+    <article class="tile tile--lead reveal">
+      <Image
+        src={lead.image}
+        alt={lead.imageAlt}
+        width={1800}
+        height={1000}
+        loading="lazy"
+        class="tile__image"
+      />
+      <div class="tile__scrim" aria-hidden="true"></div>
+      <div class="tile__body">
+        <h3 class="tile__name">{lead.name}</h3>
+        <p class="tile__description">{lead.description}</p>
+        <Cta linkKey={lead.ctaKey} variant="inline" class="tile__cta">{lead.ctaLabel}</Cta>
+      </div>
+    </article>
+
+    <ul class="tile-row">
+      {
+        rest.map((item) => (
+          <li class="tile reveal">
+            <Image
+              src={item.image}
+              alt={item.imageAlt}
+              width={900}
+              height={1100}
+              loading="lazy"
+              class="tile__image"
+            />
+            <div class="tile__scrim" aria-hidden="true" />
+            <div class="tile__body">
+              <h3 class="tile__name">{item.name}</h3>
+              <p class="tile__description">{item.description}</p>
+              <Cta linkKey={item.ctaKey} variant="inline" class="tile__cta">
+                {item.ctaLabel}
+              </Cta>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .seleccion__intro {
+    margin-bottom: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+  }
+
+  .tile :global(.tile__image) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-editorial);
+  }
+
+  .tile:hover :global(.tile__image) {
+    transform: scale(1.035);
+  }
+
+  .tile__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(41, 27, 15, 0.82) 0%, rgba(41, 27, 15, 0) 52%);
+  }
+
+  .tile__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2xs);
+    padding: var(--space-md);
+    color: var(--color-lino);
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .tile__name {
+    font-size: var(--fs-700);
+    color: var(--color-lino);
+  }
+
+  .tile__description {
+    color: var(--color-arena);
+    font-size: var(--fs-300);
+    max-width: 34ch;
+  }
+
+  .tile :global(.tile__cta) {
+    margin-top: var(--space-2xs);
+    color: var(--color-lino);
+  }
+
+  .tile--lead {
+    aspect-ratio: 16 / 7;
+    margin-bottom: 2px;
+  }
+
+  .tile--lead .tile__name {
+    font-size: var(--fs-800);
+  }
+
+  .tile-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+  }
+
+  .tile-row .tile {
+    aspect-ratio: 3 / 4;
+  }
+
+  @media (max-width: 72rem) {
+    .tile-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .tile-row .tile:last-child {
+      grid-column: span 2;
+      aspect-ratio: 8 / 5;
+    }
+  }
+
+  @media (max-width: 46rem) {
+    .tile--lead {
+      aspect-ratio: 4 / 5;
+    }
+    .tile-row {
+      grid-template-columns: 1fr;
+    }
+    .tile-row .tile,
+    .tile-row .tile:last-child {
+      grid-column: auto;
+      aspect-ratio: 4 / 5;
+    }
+    .tile__body {
+      padding: var(--space-sm);
+    }
+    .tile__name {
+      font-size: var(--fs-600);
+    }
+  }
+</style>

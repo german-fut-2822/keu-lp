@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/keu-logo.png';
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <span class="site-footer__plate">
+      <Image src={logo} alt="Muebles KEU" width={100} height={57} loading="lazy" />
+    </span>
+    <nav class="site-footer__nav" aria-label="Secciones de la página">
+      <a href="#seleccion">Nuestra selección</a>
+      <a href="#sucursales">Sucursales</a>
+      <a href="#proyecto">Proyectos profesionales</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-grafito);
+    color: var(--color-lino);
+    padding-block: var(--space-lg);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .site-footer__plate {
+    display: inline-flex;
+    background: var(--color-lino);
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .site-footer__plate :global(img) {
+    display: block;
+  }
+
+  .site-footer__nav {
+    display: flex;
+    gap: var(--space-md);
+    font-size: var(--fs-300);
+  }
+
+  .site-footer__nav a {
+    text-decoration: none;
+    color: var(--text-on-dark-muted);
+    border-bottom: 1px solid transparent;
+    transition: color var(--duration-fast) var(--ease-editorial), border-color var(--duration-fast) var(--ease-editorial);
+  }
+
+  .site-footer__nav a:hover {
+    color: var(--color-lino);
+    border-color: currentColor;
+  }
+</style>

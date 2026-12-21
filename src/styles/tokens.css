@@ -1,0 +1,74 @@
+/*
+  Tokens de marca KEU, extraídos de ./references/KEU_Linea_Grafica.pdf.
+  Paleta y tipografías son especificaciones de identidad visual, no decisiones libres.
+*/
+:root {
+  /* Paleta — Línea Gráfica KEU */
+  --color-chocolate: #391f0f;
+  --color-nogal: #53321c;
+  --color-madera: #644630;
+  --color-grafito: #292929;
+  --color-caramelo: #ad7c5a;
+  --color-arena: #c99772;
+  --color-piedra: #908e8c;
+  --color-lino: #f7e7d7;
+
+  /* Roles semánticos */
+  --bg-page: var(--color-lino);
+  --bg-surface: #fffaf3;
+  --bg-dark: var(--color-grafito);
+  --bg-chocolate: var(--color-chocolate);
+  --text-heading: var(--color-chocolate);
+  --text-body: var(--color-nogal);
+  --text-muted: var(--color-madera);
+  --text-on-dark: var(--color-lino);
+  --text-on-dark-muted: var(--color-arena);
+  --border-hairline: rgba(41, 41, 41, 0.14);
+  --border-hairline-on-dark: rgba(247, 231, 215, 0.22);
+  --accent: var(--color-caramelo);
+
+  /* Tipografía */
+  --font-display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --font-editorial: 'Cormorant Garamond', 'Times New Roman', serif;
+
+  /* Escala tipográfica (base 1rem = 16px) */
+  --fs-900: clamp(2.75rem, 2.1rem + 2.6vw, 4.75rem);
+  --fs-800: clamp(2.1rem, 1.7rem + 1.6vw, 3.25rem);
+  --fs-700: clamp(1.6rem, 1.4rem + 0.8vw, 2.25rem);
+  --fs-600: clamp(1.3rem, 1.2rem + 0.4vw, 1.6rem);
+  --fs-500: 1.125rem;
+  --fs-400: 1rem;
+  --fs-300: 0.9375rem;
+  --fs-200: 0.8125rem;
+
+  /* Espaciado */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.75rem;
+  --space-lg: clamp(2.5rem, 2rem + 2vw, 4rem);
+  --space-xl: clamp(4rem, 3rem + 4vw, 7rem);
+  --space-2xl: clamp(6rem, 4.5rem + 6vw, 10rem);
+
+  /* Layout */
+  --content-max: 1360px;
+  --content-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --radius-sm: 2px;
+  --radius-md: 3px;
+
+  /* Movimiento */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 420ms;
+  --duration-slow: 900ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

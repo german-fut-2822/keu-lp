@@ -1,0 +1,100 @@
+---
+import Cta from '../ui/Cta.astro';
+import { sucursales } from '../../data/landing';
+---
+
+<section class="sucursales section" id="sucursales">
+  <div class="container">
+    <div class="sucursales__intro reveal">
+      <h2 class="section-heading">{sucursales.heading}</h2>
+      <p class="section-intro">{sucursales.paragraph}</p>
+    </div>
+
+    <ul class="sucursales__list reveal">
+      {
+        sucursales.items.map((item) => (
+          <li class="sucursales__item">
+            <h3 class="sucursales__name">{item.name}</h3>
+            <p class="sucursales__address">{item.address}</p>
+            <p class="sucursales__hours">{item.hours}</p>
+            <div class="sucursales__actions">
+              <Cta linkKey={item.whatsappKey} variant="outline">
+                Contactar WhatsApp
+              </Cta>
+              <Cta linkKey={item.directionsKey} variant="inline">
+                Cómo llegar
+              </Cta>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sucursales__intro {
+    margin-bottom: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .sucursales__list {
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .sucursales__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-md);
+    padding-block: var(--space-md);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .sucursales__name {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-weight: 600;
+    font-size: var(--fs-700);
+    color: var(--text-heading);
+  }
+
+  .sucursales__address {
+    font-size: var(--fs-300);
+    color: var(--text-body);
+  }
+
+  .sucursales__hours {
+    font-size: var(--fs-300);
+    color: var(--text-muted);
+    grid-column: 1;
+  }
+
+  .sucursales__actions {
+    grid-column: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-xs);
+  }
+
+  @media (max-width: 56rem) {
+    .sucursales__item {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-2xs);
+    }
+    .sucursales__hours {
+      grid-column: 1;
+    }
+    .sucursales__actions {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      margin-top: var(--space-xs);
+    }
+  }
+</style>

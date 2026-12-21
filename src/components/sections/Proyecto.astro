@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Cta from '../ui/Cta.astro';
+import { proyecto } from '../../data/landing';
+---
+
+<section class="proyecto section" id="proyecto">
+  <div class="container proyecto__grid reveal">
+    <figure class="proyecto__figure">
+      <Image
+        src={proyecto.image}
+        alt={proyecto.imageAlt}
+        width={1400}
+        height={1700}
+        loading="lazy"
+      />
+    </figure>
+    <div class="proyecto__copy">
+      <h2 class="section-heading">{proyecto.heading}</h2>
+      <p class="section-intro">{proyecto.paragraph}</p>
+      <Cta linkKey={proyecto.ctaKey} variant="solid">{proyecto.ctaLabel}</Cta>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proyecto__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  .proyecto__figure {
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+
+  .proyecto__figure :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .proyecto__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  @media (max-width: 56rem) {
+    .proyecto__grid {
+      grid-template-columns: 1fr;
+    }
+    .proyecto__figure {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>

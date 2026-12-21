@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import Cta from '../ui/Cta.astro';
+import { hero } from '../../data/landing';
+---
+
+<section class="hero" id="top" data-hero>
+  <Image
+    src={hero.image}
+    alt={hero.imageAlt}
+    width={1600}
+    height={2000}
+    loading="eager"
+    fetchpriority="high"
+    class="hero__image"
+  />
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <p class="hero__kicker">{hero.kicker}</p>
+    <h1 class="hero__heading">{hero.heading}</h1>
+    <p class="hero__paragraph">{hero.paragraph}</p>
+    <Cta linkKey={hero.ctaKey} variant="solid" class="hero__cta">{hero.ctaLabel}</Cta>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--color-grafito);
+  }
+
+  .hero :global(.hero__image) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 75% 50%;
+  }
+
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      rgba(41, 27, 15, 0.92) 0%,
+      rgba(41, 27, 15, 0.68) 32%,
+      rgba(41, 27, 15, 0.22) 58%,
+      rgba(41, 27, 15, 0.12) 100%
+    );
+  }
+
+  .hero__content {
+    position: relative;
+    padding-block: var(--space-xl) var(--space-2xl);
+    max-width: 44rem;
+  }
+
+  .hero__kicker {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-weight: 500;
+    font-size: var(--fs-600);
+    color: var(--color-arena);
+    margin-bottom: var(--space-sm);
+    opacity: 0;
+    animation: hero-rise var(--duration-slow) var(--ease-editorial) 120ms forwards;
+  }
+
+  .hero__heading {
+    font-size: var(--fs-900);
+    color: var(--color-lino);
+    max-width: 16ch;
+    opacity: 0;
+    animation: hero-rise var(--duration-slow) var(--ease-editorial) 280ms forwards;
+  }
+
+  .hero__paragraph {
+    margin-top: var(--space-md);
+    font-size: var(--fs-500);
+    color: var(--color-arena);
+    max-width: 38ch;
+    opacity: 0;
+    animation: hero-rise var(--duration-slow) var(--ease-editorial) 440ms forwards;
+  }
+
+  .hero :global(.hero__cta) {
+    margin-top: var(--space-lg);
+    opacity: 0;
+    animation: hero-rise var(--duration-slow) var(--ease-editorial) 600ms forwards;
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__kicker,
+    .hero__heading,
+    .hero__paragraph,
+    .hero :global(.hero__cta) {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 46rem) {
+    .hero {
+      align-items: flex-end;
+    }
+    .hero :global(.hero__image) {
+      object-position: 62% 50%;
+    }
+    .hero__scrim {
+      background: linear-gradient(
+        185deg,
+        rgba(41, 27, 15, 0.2) 0%,
+        rgba(41, 27, 15, 0.72) 55%,
+        rgba(41, 27, 15, 0.94) 100%
+      );
+    }
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import Seleccion from '../components/sections/Seleccion.astro';
+import Distingue from '../components/sections/Distingue.astro';
+import Personaliza from '../components/sections/Personaliza.astro';
+import Sucursales from '../components/sections/Sucursales.astro';
+import Proyecto from '../components/sections/Proyecto.astro';
+import Cierre from '../components/sections/Cierre.astro';
+---
+
+<BaseLayout
+  title="Muebles KEU | Muebles de diseño en Monterrey y San Pedro"
+  description="Muebles de diseño en Monterrey y San Pedro. Recorre colecciones modernas en 4 showrooms y encuentra la pieza que tu hogar necesita."
+>
+  <Header />
+  <main>
+    <Hero />
+    <Seleccion />
+    <Distingue />
+    <Personaliza />
+    <Sucursales />
+    <Proyecto />
+    <Cierre />
+  </main>
+  <Footer />
+</BaseLayout>

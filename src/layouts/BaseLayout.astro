@@ -1,0 +1,66 @@
+---
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600-italic.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+    </script>
+    <script>
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && revealEls.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      const header = document.querySelector('[data-site-header]');
+      const hero = document.querySelector('[data-hero]');
+      if (header && hero && 'IntersectionObserver' in window) {
+        const headerIo = new IntersectionObserver(
+          ([entry]) => {
+            header.classList.toggle('site-header--solid', !entry.isIntersecting);
+          },
+          { rootMargin: '-72px 0px 0px 0px', threshold: 0 },
+        );
+        headerIo.observe(hero);
+      } else if (header) {
+        header.classList.add('site-header--solid');
+      }
+    </script>
+  </body>
+</html>

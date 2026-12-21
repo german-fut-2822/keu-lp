@@ -1,0 +1,91 @@
+---
+import { pendingLinks, type LinkKey } from '../../data/links';
+
+interface Props {
+  linkKey: LinkKey;
+  variant?: 'solid' | 'outline' | 'inline';
+  class?: string;
+}
+
+const { linkKey, variant = 'solid', class: className = '' } = Astro.props;
+const href = pendingLinks[linkKey];
+const classes = `cta cta--${variant} ${className}`.trim();
+---
+
+{
+  href ? (
+    <a href={href} class={classes}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class={classes} aria-disabled="true">
+      <slot />
+      <span class="sr-only"> (enlace pendiente de confirmación por el cliente)</span>
+    </button>
+  )
+}
+
+<style>
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-family: var(--font-body);
+    font-size: var(--fs-300);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-editorial),
+      border-color var(--duration-fast) var(--ease-editorial),
+      color var(--duration-fast) var(--ease-editorial),
+      opacity var(--duration-fast) var(--ease-editorial);
+  }
+
+  .cta--solid {
+    padding: 0.9rem 1.75rem;
+    background: var(--color-chocolate);
+    color: var(--color-lino);
+  }
+  .cta--solid:hover {
+    background: var(--color-nogal);
+  }
+
+  .cta--outline {
+    padding: 0.85rem 1.7rem;
+    background: transparent;
+    border-color: currentColor;
+    color: inherit;
+  }
+  .cta--outline:hover {
+    background: rgba(247, 231, 215, 0.12);
+  }
+
+  .cta--inline {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-weight: 600;
+  }
+  .cta--inline:hover {
+    color: var(--color-caramelo);
+  }
+
+  button.cta[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  button.cta[aria-disabled='true']:hover {
+    background: var(--color-chocolate);
+    color: var(--color-lino);
+  }
+  .cta--outline[aria-disabled='true']:hover {
+    background: transparent;
+  }
+  .cta--inline[aria-disabled='true']:hover {
+    color: inherit;
+  }
+</style>

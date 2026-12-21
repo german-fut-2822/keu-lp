@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/keu-logo.png';
+import Cta from '../ui/Cta.astro';
+import { headerCta } from '../../data/landing';
+---
+
+<header class="site-header" data-site-header>
+  <div class="site-header__inner container">
+    <a href="#top" class="site-header__brand" aria-label="Muebles KEU — inicio">
+      <span class="site-header__plate">
+        <Image src={logo} alt="" width={120} height={69} loading="eager" fetchpriority="high" />
+      </span>
+    </a>
+    <Cta linkKey={headerCta.ctaKey} variant="outline" class="site-header__cta">
+      {headerCta.label}
+    </Cta>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 40;
+    padding-block: var(--space-xs);
+    transition: background-color var(--duration-base) var(--ease-editorial);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+  }
+
+  .site-header__plate {
+    display: inline-flex;
+    align-items: center;
+    background: var(--color-lino);
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 1px 0 rgba(41, 41, 41, 0.06);
+  }
+
+  .site-header__plate :global(img) {
+    width: 92px;
+    height: auto;
+  }
+
+  .site-header :global(.site-header__cta) {
+    color: var(--color-lino);
+    border-color: var(--border-hairline-on-dark);
+  }
+
+  .site-header.site-header--solid {
+    background: rgba(247, 231, 215, 0.94);
+    backdrop-filter: saturate(140%) blur(6px);
+    box-shadow: 0 1px 0 var(--border-hairline);
+  }
+
+  .site-header--solid :global(.site-header__cta) {
+    color: var(--color-chocolate);
+    border-color: var(--color-chocolate);
+  }
+
+  @media (max-width: 36rem) {
+    .site-header__plate :global(img) {
+      width: 76px;
+    }
+    .site-header :global(.cta--outline) {
+      padding: 0.65rem 1.1rem;
+      font-size: var(--fs-200);
+    }
+  }
+</style>

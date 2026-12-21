@@ -61,8 +61,8 @@ import { distingue } from '../../data/landing';
     z-index: 2;
   }
 
-  .distingue__heading { display: flex; align-items: center; gap: var(--space-md); }
-  .distingue__heading > span { color: var(--color-caramelo); font-family: var(--font-editorial); font-size: var(--fs-600); font-style: italic; transform: translateY(2.5px); }
+  .distingue__heading { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
+  .distingue__heading > span { color: var(--color-caramelo); font-family: var(--font-editorial); font-size: var(--fs-600); font-style: italic; }
   .distingue__heading > span::after { content: ''; display: inline-block; width: clamp(2rem,5vw,5rem); height: 1px; margin-inline-start: var(--space-sm); vertical-align: middle; background: var(--color-caramelo); }
 
   .distingue .section-heading {
@@ -140,7 +140,6 @@ import { distingue } from '../../data/landing';
     .distingue__list {
       grid-template-columns: 1fr;
     }
-    .distingue__heading { align-items: flex-start; flex-direction: column; }
     .distingue__item { min-height: auto; }
     .distingue__icon { width: 4.5rem; }
   }

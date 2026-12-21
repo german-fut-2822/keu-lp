@@ -94,8 +94,26 @@ import { distingue } from '../../data/landing';
   .distingue__item:hover { transform: translateY(-10px); background: rgba(173,124,90,.12); border-color: rgba(201,151,114,.55); }
   .distingue__number { display: block; color: var(--color-caramelo); font-size: var(--fs-200); letter-spacing: .18em; margin-bottom: var(--space-lg); }
 
-  .distingue__icon { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; margin-bottom: var(--space-md); color: var(--color-caramelo); border: 1px solid rgba(201,151,114,.42); }
-  .distingue__icon svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .distingue__icon {
+    width: clamp(4.75rem, 6vw, 5.75rem);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    margin-bottom: var(--space-md);
+    color: var(--color-caramelo);
+    border: 1px solid rgba(201,151,114,.55);
+    background: linear-gradient(145deg, rgba(201,151,114,.12), rgba(247,231,215,.025));
+  }
+
+  .distingue__icon svg {
+    width: 58%;
+    height: 58%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
   .distingue__item::after {
     content: '';
@@ -131,5 +149,6 @@ import { distingue } from '../../data/landing';
     }
     .distingue__heading { align-items: flex-start; flex-direction: column; }
     .distingue__item { min-height: auto; }
+    .distingue__icon { width: 4.5rem; }
   }
 </style>

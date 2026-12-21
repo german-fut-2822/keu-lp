@@ -178,8 +178,35 @@ A petición del cliente (referencia visual: hero de `dkassa.com.mx`):
     usar "un único momento de animación orquestada en el hero": ya no aplica, el hero ahora es un
     carrusel continuo.
 - **Nuestra selección → Sillas y Exterior**: son las dos únicas fotos de catálogo recortadas en
-  estudio (fondo blanco plano), a diferencia de las otras cuatro que son ambientes completos.
-  Se les agregó un fondo propio con los colores de marca (degradado Caramelo→Nogal para Sillas,
+  estudio (fondo blanco plano), a diferencia de las otras cuatro que son ambientes completos. Se
+  les agregó un fondo propio con los colores de marca (degradado Caramelo→Nogal para Sillas,
   Lino→Arena→Piedra para Exterior) y el blanco del recorte se funde con ese fondo vía
   `mix-blend-mode: multiply` (sin generar ni editar fotografía, solo tratamiento CSS), para que el
   producto no quede sobre un rectángulo blanco ajeno al resto del mosaico.
+  - **Reemplazado en la ronda 5** (ver abajo): el cliente pidió un fondo que se viera como una
+    fotografía real, no un degradado. Se mantiene solo como antecedente de la primera iteración.
+
+## 11. Corrección de fondos reales en "Nuestra selección" (ronda 5)
+
+El cliente pidió que el fondo de Sillas/Exterior se viera como una fotografía real, no un
+degradado de color. Se investigó cada caso por separado en vez de aplicar el mismo tratamiento:
+
+- **Exterior**: resultó ser un **error de la ronda 1**, no una decisión de diseño. El producto
+  (Sala Mali) sí tiene una foto ambientada real en `keu.mx`
+  (`https://www.keu.mx/cdn/shop/files/salamali.png`, terraza al atardecer) que coincide
+  exactamente con el alt text ya escrito en `src/data/landing.ts` ("Terraza al atardecer con sala
+  de exterior en fibra tejida y cojines color arena"); por error se había descargado en su lugar
+  `set_sala_exterior_mali.png`, un recorte de estudio del mismo producto sobre fondo blanco. Se
+  reemplazó `src/assets/images/coleccion-exterior.jpg` por la foto ambientada correcta y se quitó
+  el tratamiento especial de tarjeta "estudio": ahora se comporta como una tarjeta normal del
+  mosaico, igual que Salas/Comedores/Recámaras/Ocasional. Ver `ASSET_SOURCES.md` para el registro
+  del error y la corrección.
+- **Sillas**: a diferencia de Exterior, esta sí fue una decisión de diseño documentada en la ronda
+  1 (alternar ambientes completos con un detalle de producto, punto 5 del PDF de línea gráfica), y
+  no se encontró una foto ambientada de ese modelo específico en `keu.mx`. Como el cliente pidió
+  explícitamente un fondo real y no un degradado, se agregó detrás del recorte una segunda
+  fotografía (`src/assets/images/sillas-ambiente.jpg`: foto real de showroom KEU, no generada,
+  de otro producto — Silla Amari —, usada desenfocada únicamente como ambiente/textura de piso de
+  showroom, `alt=""`). El blanco del recorte en primer plano se sigue fundiendo con ese fondo vía
+  `mix-blend-mode: multiply`. No se generó ni editó ninguna imagen con IA, conforme a la
+  prohibición registrada en `ASSET_SOURCES.md`.

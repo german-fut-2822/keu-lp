@@ -2,15 +2,16 @@
 import { Image } from 'astro:assets';
 import Cta from '../ui/Cta.astro';
 import { seleccion } from '../../data/landing';
+import sillasAmbiente from '../../assets/images/sillas-ambiente.jpg';
 
 /**
- * "Sillas" y "Exterior" son las dos únicas fotos de catálogo recortadas en
- * estudio (fondo blanco plano, ver ASSET_SOURCES.md), a diferencia del resto
- * que son ambientes completos. Reciben un fondo de marca a medida para que el
- * producto no quede flotando sobre un rectángulo blanco dentro de la tarjeta.
+ * "Sillas" es la única foto de catálogo recortada en estudio (fondo blanco
+ * plano, ver ASSET_SOURCES.md), a diferencia del resto que son ambientes
+ * completos. En vez de un fondo plano, se le coloca detrás una fotografía
+ * real de showroom KEU (desenfocada, para que no compita con el producto);
+ * el blanco del recorte se funde con ella vía mix-blend-mode.
  */
-const studioCards = new Set(['Sillas', 'Exterior']);
-const slugify = (name: string) => name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const studioCards = new Set(['Sillas']);
 ---
 
 <section class="seleccion section section-seam" id="seleccion">
@@ -20,19 +21,25 @@ const slugify = (name: string) => name.toLowerCase().normalize('NFD').replace(/[
       <p class="section-intro">{seleccion.paragraph}</p>
     </div>
     <ul class="gallery">
-      {seleccion.items.map((item, index) => (
-        <li class={`gallery__item gallery__item--${index + 1} reveal`} data-reveal="scale">
-          <article class={`collection-card ${studioCards.has(item.name) ? `collection-card--studio collection-card--${slugify(item.name)}` : ''}`}>
-            <Image src={item.image} alt={item.imageAlt} width={1122} height={1402} loading="lazy" class="collection-card__image" />
-            <div class="collection-card__veil" aria-hidden="true"></div>
-            <div class="collection-card__body">
-              <h3>{item.name}</h3>
-              <p>{item.description}</p>
-              <Cta linkKey={item.ctaKey} variant="inline">{item.ctaLabel}</Cta>
-            </div>
-          </article>
-        </li>
-      ))}
+      {seleccion.items.map((item, index) => {
+        const isStudio = studioCards.has(item.name);
+        return (
+          <li class={`gallery__item gallery__item--${index + 1} reveal`} data-reveal="scale">
+            <article class={`collection-card ${isStudio ? 'collection-card--studio' : ''}`}>
+              {isStudio && (
+                <Image src={sillasAmbiente} alt="" width={900} height={900} loading="lazy" class="collection-card__backdrop" />
+              )}
+              <Image src={item.image} alt={item.imageAlt} width={1122} height={1402} loading="lazy" class="collection-card__image" />
+              <div class="collection-card__veil" aria-hidden="true"></div>
+              <div class="collection-card__body">
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
+                <Cta linkKey={item.ctaKey} variant="inline">{item.ctaLabel}</Cta>
+              </div>
+            </article>
+          </li>
+        );
+      })}
     </ul>
   </div>
 </section>
@@ -51,11 +58,16 @@ const slugify = (name: string) => name.toLowerCase().normalize('NFD').replace(/[
   .collection-card:hover :global(.collection-card__image), .collection-card:focus-within :global(.collection-card__image) { transform: scale(1.055); filter: saturate(1.05) contrast(1.03); }
   .collection-card__veil { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(41,41,41,.05) 25%, rgba(41,41,41,.94) 100%); }
 
-  /* Fondo de marca para las fichas de producto recortado en estudio (Sillas, Exterior):
-     el blanco del recorte se funde con el degradado vía mix-blend-mode, en vez de
-     mostrarse como un rectángulo plano ajeno al resto de las fotografías ambientadas. */
-  .collection-card--sillas { background: radial-gradient(120% 100% at 50% 20%, #e9cba9 0%, var(--color-caramelo) 48%, var(--color-nogal) 100%); }
-  .collection-card--exterior { background: radial-gradient(120% 100% at 50% 18%, var(--color-lino) 0%, var(--color-arena) 46%, var(--color-piedra) 100%); }
+  /* Fondo real para la ficha de producto recortado en estudio (Sillas): en vez de
+     un color plano, una fotografía auténtica de showroom KEU desenfocada detrás
+     del producto. El blanco del recorte se funde con ella vía mix-blend-mode, en
+     vez de mostrarse como un rectángulo blanco ajeno al resto de las fotografías
+     ambientadas del mosaico. */
+  .collection-card--studio { background: var(--color-grafito); }
+  .collection-card--studio :global(.collection-card__backdrop) {
+    position: absolute; z-index: -3; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1.12); filter: blur(13px) saturate(1.05) brightness(.82);
+  }
   .collection-card--studio :global(.collection-card__image) { object-fit: contain; box-sizing: border-box; padding: 9% 13%; mix-blend-mode: multiply; }
   .collection-card--studio:hover :global(.collection-card__image),
   .collection-card--studio:focus-within :global(.collection-card__image) { transform: scale(1.03); filter: none; }

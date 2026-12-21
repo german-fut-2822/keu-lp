@@ -28,8 +28,10 @@ export type LinkKey =
 
 const whatsappNumber = '528110358412';
 
-const whatsapp = (message: string) =>
-  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+const whatsappTo = (number: string, message: string) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+
+const whatsapp = (message: string) => whatsappTo(whatsappNumber, message);
 
 const visitMessage = (source: string) =>
   whatsapp(
@@ -41,8 +43,9 @@ const collectionMessage = (collection: string) =>
     `Hola, vengo de la landing de Muebles KEU. Me interesa cotizar muebles de la colección de ${collection}. ¿Me pueden compartir información?`,
   );
 
-const showroomMessage = (showroom: string) =>
-  whatsapp(
+const showroomMessage = (number: string, showroom: string) =>
+  whatsappTo(
+    number,
     `Hola, vengo de la landing de Muebles KEU. Me gustaría recibir información y agendar una visita en la sucursal ${showroom}.`,
   );
 
@@ -58,13 +61,13 @@ export const pendingLinks: Record<LinkKey, string | null> = {
   'personaliza-empieza-diseno': whatsapp(
     'Hola, vengo de la landing de Muebles KEU. Me interesa personalizar un comedor o una cama. ¿Podrían asesorarme?',
   ),
-  'sucursal-calzada-san-pedro-whatsapp': showroomMessage('Calzada San Pedro'),
+  'sucursal-calzada-san-pedro-whatsapp': showroomMessage('528134701122', 'Calzada San Pedro'),
   'sucursal-calzada-san-pedro-llegar': 'https://maps.app.goo.gl/mExYMvFnugpjnGfdA',
-  'sucursal-plaza-lua-whatsapp': showroomMessage('Plaza Lúa'),
+  'sucursal-plaza-lua-whatsapp': showroomMessage('528114213405', 'Plaza Lúa'),
   'sucursal-plaza-lua-llegar': 'https://maps.app.goo.gl/DKkAZfd916WHedUd7',
-  'sucursal-el-uro-whatsapp': showroomMessage('El Uro'),
+  'sucursal-el-uro-whatsapp': showroomMessage('528134701123', 'El Uro'),
   'sucursal-el-uro-llegar': 'https://maps.app.goo.gl/RobJ8hksryXB8tjw9',
-  'sucursal-plaza-sikara-whatsapp': showroomMessage('Plaza Sikara'),
+  'sucursal-plaza-sikara-whatsapp': showroomMessage('528111530695', 'Plaza Sikara'),
   'sucursal-plaza-sikara-llegar': 'https://maps.app.goo.gl/oF57JPNmKDNm7MsW7',
   'proyecto-solicita-cita': whatsapp(
     'Hola, vengo de la landing de Muebles KEU. Me gustaría solicitar una cita para recibir asesoría en un proyecto de arquitectura, interiorismo, hotelería o desarrollo.',

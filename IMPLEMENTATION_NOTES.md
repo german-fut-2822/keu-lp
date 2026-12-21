@@ -45,9 +45,13 @@
 
 ## 3. Enlaces de conversión confirmados
 
-Todos los CTA comerciales se conectaron al WhatsApp `+52 81 1035 8412` mediante `wa.me`. Cada enlace
-incluye un mensaje precargado que identifica la landing de Muebles KEU y conserva el contexto del
-clic: visita general, colección específica, personalización, sucursal o proyecto profesional.
+Los CTA generales se conectaron al WhatsApp `+52 81 1035 8412` mediante `wa.me`. Cada enlace incluye
+un mensaje precargado que identifica la landing de Muebles KEU y conserva el contexto del clic:
+visita general, colección específica, personalización o proyecto profesional.
+
+Los CTA de cada showroom utilizan su número directo: Calzada San Pedro (`+52 81 3470 1122`), El Uro
+(`+52 81 3470 1123`), Plaza Lúa (`+52 81 1421 3405`) y Plaza Sikara (`+52 81 1153 0695`). El mensaje
+precargado también identifica la sucursal seleccionada.
 
 Los cuatro CTA "Cómo llegar" utilizan los enlaces de Google Maps entregados por el cliente. Los
 enlaces de Calzada San Pedro, Plaza Lúa y Plaza Sikara se validaron directamente. El enlace recibido
@@ -55,6 +59,11 @@ para El Uro incluía un carácter `Ç` final y devolvía HTTP 400; se retiró ú
 enlace resultante se verificó contra la ficha "Muebles Keu El Uro".
 
 Todos los destinos externos abren en una pestaña nueva con `rel="noopener noreferrer"`.
+
+La sección de sucursales incorpora un visor de Google Maps con pestañas accesibles para las cuatro
+ubicaciones. Solo el primer iframe se carga inicialmente; los demás asignan su `src` al seleccionarse
+para evitar cuatro cargas pesadas simultáneas. El selector admite ratón, teclado y flechas izquierda/
+derecha, y conserva los enlaces externos "Cómo llegar" como alternativa.
 
 ## 4. Identidad visual aplicada
 
@@ -130,8 +139,8 @@ CTA de texto. Todo respeta `prefers-reduced-motion`.
 
 ## 8. Limitaciones conocidas
 
-- Los CTA de WhatsApp comparten un único número confirmado por el cliente; el mensaje precargado
-  diferencia claramente la intención y la sucursal o colección de origen.
+- Los CTA generales comparten el número principal confirmado por el cliente; los CTA de sucursal
+  utilizan los cuatro números directos proporcionados.
 - Las fotografías son auténticas de `keu.mx` pero no corresponden necesariamente a las sucursales,
   colecciones exactas o SKUs que el cliente venda en cada showroom local: se eligieron por
   coherencia de ambiente/categoría (ver `ASSET_SOURCES.md`), no por confirmación 1:1 de inventario

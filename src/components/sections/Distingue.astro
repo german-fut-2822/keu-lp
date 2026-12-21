@@ -2,14 +2,18 @@
 import { distingue } from '../../data/landing';
 ---
 
-<section class="distingue" aria-labelledby="distingue-heading">
-  <div class="distingue__wipe reveal-wipe" aria-hidden="true"></div>
+<section class="distingue section-seam" aria-labelledby="distingue-heading">
+  <div class="distingue__glow" aria-hidden="true"></div>
   <div class="container distingue__inner">
-    <h2 id="distingue-heading" class="section-heading">{distingue.heading}</h2>
+    <div class="distingue__heading reveal" data-reveal="left">
+      <span aria-hidden="true">KEU</span>
+      <h2 id="distingue-heading" class="section-heading">{distingue.heading}</h2>
+    </div>
     <ul class="distingue__list">
       {
-        distingue.items.map((item) => (
-          <li class="distingue__item">
+        distingue.items.map((item, index) => (
+          <li class="distingue__item reveal" style={`--delay: ${index * 90}ms`}>
+            <span class="distingue__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <h3 class="distingue__title">{item.title}</h3>
             <p class="distingue__description">{item.description}</p>
           </li>
@@ -24,30 +28,23 @@ import { distingue } from '../../data/landing';
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: var(--color-caramelo);
+    background:
+      linear-gradient(rgba(247,231,215,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(247,231,215,.035) 1px, transparent 1px),
+      var(--color-grafito);
+    background-size: 5rem 5rem;
     padding-block: var(--space-2xl);
   }
 
-  .distingue__wipe {
+  .distingue__glow {
     position: absolute;
-    inset: 0;
-    background: var(--color-grafito);
-    transform-origin: right center;
-    transform: scaleX(1);
-    transition: transform 900ms var(--ease-editorial);
+    width: 40rem;
+    height: 40rem;
+    inset: -20rem -10rem auto auto;
+    border-radius: 50%;
+    background: rgba(173,124,90,.16);
+    filter: blur(80px);
     pointer-events: none;
-    z-index: 1;
-  }
-
-  .distingue__wipe.is-visible {
-    transform: scaleX(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .distingue__wipe {
-      transition: none;
-      transform: scaleX(0);
-    }
   }
 
   .distingue__inner {
@@ -55,64 +52,68 @@ import { distingue } from '../../data/landing';
     z-index: 2;
   }
 
+  .distingue__heading { display: flex; align-items: center; gap: var(--space-md); }
+  .distingue__heading > span { color: var(--color-caramelo); font-family: var(--font-editorial); font-size: var(--fs-600); font-style: italic; }
+  .distingue__heading > span::after { content: ''; display: inline-block; width: clamp(2rem,5vw,5rem); height: 1px; margin-inline-start: var(--space-sm); vertical-align: middle; background: var(--color-caramelo); }
+
   .distingue .section-heading {
-    color: var(--text-heading-on-accent);
+    color: var(--color-lino);
   }
 
   .distingue__list {
-    margin-top: var(--space-lg);
+    margin-top: var(--space-xl);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-sm);
   }
 
   .distingue__item {
-    padding-block: var(--space-sm);
-    padding-inline: var(--space-md);
-    border-top: 1px solid var(--border-hairline-on-accent);
-    border-inline-start: 1px solid var(--border-hairline-on-accent);
+    min-height: 18rem;
+    padding: clamp(1.35rem,2.2vw,2.25rem);
+    border: 1px solid var(--border-hairline-on-dark);
+    background: rgba(247,231,215,.035);
+    backdrop-filter: blur(6px);
+    transition: transform var(--duration-base) var(--ease-editorial), background var(--duration-base) var(--ease-editorial), border-color var(--duration-base) var(--ease-editorial);
+    transition-delay: var(--delay);
   }
 
-  .distingue__item:first-child {
-    padding-inline-start: 0;
-    border-inline-start: none;
+  .distingue__item:hover { transform: translateY(-10px); background: rgba(173,124,90,.12); border-color: rgba(201,151,114,.55); }
+  .distingue__item:nth-child(even) { margin-top: var(--space-lg); }
+  .distingue__number { display: block; color: var(--color-caramelo); font-size: var(--fs-200); letter-spacing: .18em; margin-bottom: var(--space-lg); }
+
+  .distingue__item::after {
+    content: '';
+    display: block;
+    width: 2.25rem;
+    height: 2px;
+    margin-top: var(--space-md);
+    background: var(--color-caramelo);
   }
 
   .distingue__title {
     font-size: var(--fs-600);
     margin-bottom: var(--space-2xs);
-    color: var(--text-heading-on-accent);
+    color: var(--color-lino);
   }
 
   .distingue__description {
     font-size: var(--fs-300);
-    color: var(--text-on-accent);
+    color: #dcc6b2;
+    line-height: 1.65;
   }
 
   @media (max-width: 56rem) {
     .distingue__list {
       grid-template-columns: repeat(2, 1fr);
     }
-    .distingue__item:nth-child(odd) {
-      border-inline-start: none;
-      padding-inline-start: 0;
-    }
-    .distingue__item:nth-child(even) {
-      border-inline-start: 1px solid var(--border-hairline-on-accent);
-      padding-inline-start: var(--space-md);
-    }
-    .distingue__item:nth-child(3),
-    .distingue__item:nth-child(4) {
-      border-top: 1px solid var(--border-hairline-on-accent);
-    }
+    .distingue__item:nth-child(even) { margin-top: 0; }
   }
 
   @media (max-width: 36rem) {
     .distingue__list {
       grid-template-columns: 1fr;
     }
-    .distingue__item {
-      border-inline-start: none !important;
-      padding-inline-start: 0 !important;
-    }
+    .distingue__heading { align-items: flex-start; flex-direction: column; }
+    .distingue__item { min-height: auto; }
   }
 </style>

@@ -28,6 +28,7 @@
   */
   --bg-page: var(--color-lino);
   --bg-surface: #fffaf3;
+  --bg-surface-raised: #fffdf8;
   --bg-dark: var(--color-grafito);
   --bg-accent: var(--color-caramelo);
   --text-heading: var(--color-chocolate);
@@ -38,7 +39,7 @@
   --text-on-dark: var(--color-arena);
   --text-on-dark-muted: var(--color-piedra);
   --text-on-accent: var(--color-nogal);
-  --border-hairline: rgba(41, 41, 41, 0.14);
+  --border-hairline: rgba(41, 41, 41, 0.16);
   --border-hairline-on-dark: rgba(247, 231, 215, 0.2);
   --border-hairline-on-accent: rgba(41, 41, 41, 0.22);
   --accent: var(--color-caramelo);
@@ -51,8 +52,9 @@
   --font-editorial: 'Cormorant Garamond', 'Times New Roman', serif;
 
   /* Escala tipográfica (base 1rem = 16px) */
-  --fs-900: clamp(2.75rem, 2.1rem + 2.6vw, 4.75rem);
-  --fs-800: clamp(2.1rem, 1.7rem + 1.6vw, 3.25rem);
+  --fs-950: clamp(3.25rem, 2.25rem + 4.6vw, 7.25rem);
+  --fs-900: clamp(2.85rem, 2rem + 3vw, 5.25rem);
+  --fs-800: clamp(2.2rem, 1.65rem + 2vw, 3.75rem);
   --fs-700: clamp(1.6rem, 1.4rem + 0.8vw, 2.25rem);
   --fs-600: clamp(1.3rem, 1.2rem + 0.4vw, 1.6rem);
   --fs-500: 1.125rem;
@@ -68,13 +70,17 @@
   --space-md: 1.75rem;
   --space-lg: clamp(2.5rem, 2rem + 2vw, 4rem);
   --space-xl: clamp(4rem, 3rem + 4vw, 7rem);
-  --space-2xl: clamp(6rem, 4.5rem + 6vw, 10rem);
+  --space-2xl: clamp(6.5rem, 4.5rem + 7vw, 11rem);
+  --space-3xl: clamp(8rem, 6rem + 10vw, 15rem);
 
   /* Layout */
   --content-max: 1360px;
   --content-pad: clamp(1.25rem, 4vw, 3.5rem);
   --radius-sm: 2px;
-  --radius-md: 3px;
+  --radius-md: 8px;
+  --radius-lg: 18px;
+  --shadow-soft: 0 24px 70px rgba(57, 31, 15, 0.13);
+  --shadow-dark: 0 34px 90px rgba(0, 0, 0, 0.32);
 
   /* Movimiento */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);

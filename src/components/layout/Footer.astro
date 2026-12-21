@@ -8,17 +8,17 @@ import logo from '../../assets/brand/keu-logo.png';
     <Image src={logo} alt="Muebles KEU" width={104} height={60} loading="lazy" />
     <nav class="site-footer__nav" aria-label="Secciones de la página">
       <a href="#seleccion">Nuestra selección</a>
-      <a href="#sucursales">Sucursales</a>
-      <a href="#proyecto">Proyectos profesionales</a>
+      <a href="#sucursales">Te esperamos en nuestras sucursales</a>
+      <a href="#proyecto">Acompañamos tu proyecto</a>
     </nav>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    background: var(--color-lino);
+    background: #ead7c4;
     color: var(--text-body);
-    padding-block: var(--space-lg);
+    padding-block: var(--space-xl);
   }
 
   .site-footer__inner {
@@ -31,8 +31,16 @@ import logo from '../../assets/brand/keu-logo.png';
 
   .site-footer__nav {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-md);
     font-size: var(--fs-300);
+  }
+
+  .site-footer__inner :global(img) { width: 118px; }
+
+  @media (max-width: 42rem) {
+    .site-footer__inner { align-items: flex-start; flex-direction: column; }
+    .site-footer__nav { flex-direction: column; gap: var(--space-sm); }
   }
 
   .site-footer__nav a {

@@ -5,80 +5,50 @@ import { personaliza } from '../../data/landing';
 ---
 
 <section class="personaliza section-seam">
-  <div class="personaliza__diptych reveal">
-    <figure class="personaliza__pane reticle">
-      <Image
-        src={personaliza.comedor.image}
-        alt={personaliza.comedor.imageAlt}
-        width={1100}
-        height={1300}
-        loading="lazy"
-      />
+  <div class="container--wide personaliza__canvas">
+    <figure class="personaliza__image personaliza__image--left reveal" data-reveal="left">
+      <Image src={personaliza.comedor.image} alt={personaliza.comedor.imageAlt} width={941} height={1672} loading="lazy" />
+      <span aria-hidden="true"></span>
     </figure>
-    <figure class="personaliza__pane reticle">
-      <Image
-        src={personaliza.cama.image}
-        alt={personaliza.cama.imageAlt}
-        width={1100}
-        height={1300}
-        loading="lazy"
-      />
+    <div class="personaliza__body reveal">
+      <p class="personaliza__mark" aria-hidden="true">KEU</p>
+      <h2 class="section-heading">{personaliza.heading}</h2>
+      <p class="section-intro">{personaliza.paragraph}</p>
+      <Cta linkKey={personaliza.ctaKey} variant="solid">{personaliza.ctaLabel}</Cta>
+    </div>
+    <figure class="personaliza__image personaliza__image--right reveal" data-reveal="right">
+      <Image src={personaliza.cama.image} alt={personaliza.cama.imageAlt} width={1122} height={1402} loading="lazy" />
+      <span aria-hidden="true"></span>
     </figure>
-  </div>
-
-  <div class="container personaliza__body reveal">
-    <h2 class="section-heading">{personaliza.heading}</h2>
-    <p class="section-intro">{personaliza.paragraph}</p>
-    <Cta linkKey={personaliza.ctaKey} variant="solid">{personaliza.ctaLabel}</Cta>
   </div>
 </section>
 
 <style>
-  .personaliza {
-    padding-bottom: var(--space-2xl);
+  .personaliza { position: relative; padding-block: var(--space-2xl); background: #ead7c4; overflow: hidden; }
+  .personaliza::after { content: ''; position: absolute; inset: 12% 8%; border: 1px solid rgba(57,31,15,.12); pointer-events: none; }
+  .personaliza__canvas { position: relative; z-index: 1; display: grid; grid-template-columns: .9fr .8fr .9fr; align-items: center; min-height: 40rem; }
+  .personaliza__image { position: relative; z-index: 1; margin: 0; overflow: hidden; box-shadow: var(--shadow-soft); }
+  .personaliza__image--left { aspect-ratio: 4 / 5.4; transform: translateY(-3rem); }
+  .personaliza__image--right { aspect-ratio: 4 / 5.4; transform: translateY(3rem); }
+  .personaliza__image :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-editorial); }
+  .personaliza__image:hover :global(img) { transform: scale(1.045); }
+  .personaliza__image span { position: absolute; inset: 1rem; border: 1px solid rgba(247,231,215,.48); pointer-events: none; }
+  .personaliza__body { position: relative; z-index: 3; margin-inline: -2rem; padding: clamp(2rem,4vw,4rem); background: var(--bg-surface-raised); box-shadow: var(--shadow-soft); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+  .personaliza__body::before { content: ''; position: absolute; width: 4rem; height: 3px; inset: 0 auto auto 0; background: var(--color-caramelo); }
+  .personaliza__mark { position: absolute; inset: auto 1rem -.2rem auto; margin: 0; color: rgba(57,31,15,.055); font-weight: 700; font-size: clamp(5rem,10vw,9rem); letter-spacing: -.08em; line-height: .7; pointer-events: none; }
+  .personaliza .section-heading { position: relative; font-size: var(--fs-800); }
+  .personaliza .section-intro { position: relative; }
+  @media (max-width: 64rem) {
+    .personaliza__canvas { grid-template-columns: 1fr 1fr; min-height: auto; }
+    .personaliza__image--left, .personaliza__image--right { transform: none; aspect-ratio: 4 / 5; }
+    .personaliza__body { grid-column: 1 / -1; grid-row: 2; margin: -4rem auto 0; width: min(90%,42rem); }
   }
-
-  .personaliza__diptych {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3px;
-    background: var(--color-caramelo);
-  }
-
-  .personaliza__pane {
-    margin: 0;
-    aspect-ratio: 5 / 4;
-    overflow: hidden;
-  }
-
-  .personaliza__pane :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform var(--duration-slow) var(--ease-editorial);
-  }
-
-  .personaliza__pane:hover :global(img) {
-    transform: scale(1.04);
-  }
-
-  .personaliza__body {
-    margin-top: var(--space-lg);
-    max-width: 46rem;
-    text-align: center;
-    margin-inline: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-sm);
-  }
-
-  @media (max-width: 40rem) {
-    .personaliza__diptych {
-      grid-template-columns: 1fr;
-    }
-    .personaliza__pane {
-      aspect-ratio: 4 / 3;
-    }
+  @media (max-width: 42rem) {
+    .personaliza { padding-block: var(--space-xl); }
+    .personaliza::after { display: none; }
+    .personaliza__canvas { grid-template-columns: 1fr; gap: var(--space-sm); }
+    .personaliza__image--right { display: none; }
+    .personaliza__image--left { aspect-ratio: 4 / 5; }
+    .personaliza__body { grid-column: 1; margin: -2rem auto 0; width: calc(100% - 1.5rem); padding: var(--space-md); }
   }
 </style>

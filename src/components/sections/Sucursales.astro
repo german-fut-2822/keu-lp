@@ -4,16 +4,18 @@ import { sucursales } from '../../data/landing';
 ---
 
 <section class="sucursales section section-seam" id="sucursales">
-  <div class="container">
+  <div class="container sucursales__layout">
     <div class="sucursales__intro reveal">
+      <span class="sucursales__eyebrow" aria-hidden="true">KEU</span>
       <h2 class="section-heading">{sucursales.heading}</h2>
       <p class="section-intro">{sucursales.paragraph}</p>
     </div>
 
-    <ul class="sucursales__list reveal">
+    <ul class="sucursales__list">
       {
-        sucursales.items.map((item) => (
-          <li class="sucursales__item">
+        sucursales.items.map((item, index) => (
+          <li class="sucursales__item reveal" data-reveal="scale">
+            <span class="sucursales__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <h3 class="sucursales__name">{item.name}</h3>
             <p class="sucursales__address">{item.address}</p>
             <p class="sucursales__hours">{item.hours}</p>
@@ -34,8 +36,11 @@ import { sucursales } from '../../data/landing';
 
 <style>
   .sucursales {
-    background: var(--color-grafito);
+    background: linear-gradient(135deg, #242321, var(--color-grafito) 58%, #201b18);
+    padding-block: var(--space-xl);
   }
+
+  .sucursales__layout { display: grid; grid-template-columns: minmax(17rem,.7fr) minmax(0,1.3fr); gap: var(--space-xl); align-items: start; }
 
   .sucursales .section-heading,
   .sucursales .section-intro {
@@ -47,62 +52,71 @@ import { sucursales } from '../../data/landing';
   }
 
   .sucursales__intro {
-    margin-bottom: var(--space-lg);
+    position: sticky;
+    top: 8rem;
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: var(--space-md);
   }
 
+  .sucursales__eyebrow { display: flex; align-items: center; gap: var(--space-sm); color: var(--color-caramelo); font-family: var(--font-editorial); font-style: italic; font-size: var(--fs-600); }
+  .sucursales__eyebrow::after { content: ''; width: 4rem; height: 1px; background: currentColor; }
+
   .sucursales__list {
-    border-top: 1px solid var(--border-hairline-on-dark);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: var(--space-sm);
   }
 
   .sucursales__item {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: var(--space-md);
-    padding-block: var(--space-md);
-    padding-inline-start: var(--space-sm);
-    border-bottom: 1px solid var(--border-hairline-on-dark);
-    border-inline-start: 2px solid transparent;
+    min-height: 20rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.5rem,2.8vw,2.75rem);
+    border: 1px solid var(--border-hairline-on-dark);
+    background: rgba(247,231,215,.035);
     transition:
       border-color var(--duration-base) var(--ease-editorial),
       background-color var(--duration-base) var(--ease-editorial),
-      padding-inline-start var(--duration-base) var(--ease-editorial);
+      transform var(--duration-base) var(--ease-editorial);
   }
 
   .sucursales__item:hover {
-    border-inline-start-color: var(--color-caramelo);
-    background: rgba(173, 124, 90, 0.08);
-    padding-inline-start: var(--space-md);
+    border-color: rgba(201,151,114,.6);
+    background: rgba(173,124,90,.1);
+    transform: translateY(-7px);
   }
+
+  .sucursales__number { color: var(--color-piedra); font-size: var(--fs-200); letter-spacing: .18em; margin-bottom: auto; }
 
   .sucursales__name {
     font-family: var(--font-editorial);
     font-style: italic;
     font-weight: 600;
-    font-size: var(--fs-700);
+    font-size: clamp(1.8rem,2.5vw,2.8rem);
     color: var(--color-caramelo);
   }
 
   .sucursales__address {
+    margin-top: var(--space-md);
     font-size: var(--fs-300);
-    color: var(--text-on-dark);
+    color: #ead5c1;
+    line-height: 1.65;
   }
 
   .sucursales__hours {
     font-size: var(--fs-300);
-    color: var(--text-on-dark-muted);
-    grid-column: 1;
+    margin-top: var(--space-xs);
+    color: #beb3aa;
   }
 
   .sucursales__actions {
-    grid-column: 3;
+    margin-top: var(--space-md);
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-xs);
     color: var(--text-heading-on-dark);
   }
@@ -117,21 +131,11 @@ import { sucursales } from '../../data/landing';
   }
 
   @media (max-width: 56rem) {
-    .sucursales__item,
-    .sucursales__item:hover {
-      grid-template-columns: 1fr;
-      row-gap: var(--space-2xs);
-      padding-inline-start: var(--space-sm);
-    }
-    .sucursales__hours {
-      grid-column: 1;
-    }
-    .sucursales__actions {
-      grid-column: 1 / -1;
-      flex-direction: row;
-      align-items: center;
-      justify-content: flex-start;
-      margin-top: var(--space-xs);
-    }
+    .sucursales__layout { grid-template-columns: 1fr; }
+    .sucursales__intro { position: static; }
+  }
+  @media (max-width: 38rem) {
+    .sucursales__list { grid-template-columns: 1fr; }
+    .sucursales__item { min-height: 21rem; }
   }
 </style>

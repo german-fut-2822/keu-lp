@@ -15,7 +15,7 @@ import { proyecto } from '../../data/landing';
         loading="lazy"
       />
     </figure>
-    <div class="proyecto__copy reveal" data-reveal="right">
+    <div class="proyecto__copy">
       <span class="proyecto__index" aria-hidden="true">04 / KEU</span>
       <h2 class="section-heading">{proyecto.heading}</h2>
       <p class="section-intro">{proyecto.paragraph}</p>
@@ -56,6 +56,8 @@ import { proyecto } from '../../data/landing';
 
   .proyecto__copy {
     position: relative;
+    z-index: 5;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -63,8 +65,9 @@ import { proyecto } from '../../data/landing';
     margin-inline-start: clamp(-8rem,-8vw,-3rem);
     margin-inline-end: var(--content-pad);
     padding: clamp(2.5rem,5vw,5rem);
-    background: var(--bg-surface-raised);
-    box-shadow: var(--shadow-soft);
+    background: #fffaf3;
+    opacity: 1;
+    box-shadow: 0 28px 80px rgba(41, 41, 41, .22);
   }
 
   .proyecto__copy::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--color-caramelo); }

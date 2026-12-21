@@ -74,6 +74,7 @@ interface SucursalItem {
   name: string;
   address: string;
   hours: string;
+  phone: string;
   whatsappKey: LinkKey;
   directionsKey: LinkKey;
   mapEmbedUrl: string;
@@ -214,6 +215,7 @@ export const sucursales: SucursalesContent = {
       name: 'Calzada San Pedro',
       address: 'Calz. Mauricio Fernández Garza 215 Nte., Del Valle, San Pedro Garza García, N.L.',
       hours: 'Horario: 10:00 a 20:00 h',
+      phone: '+52 81 3470 1122',
       whatsappKey: 'sucursal-calzada-san-pedro-whatsapp',
       directionsKey: 'sucursal-calzada-san-pedro-llegar',
       mapEmbedUrl:
@@ -223,6 +225,7 @@ export const sucursales: SucursalesContent = {
       name: 'Plaza Lúa',
       address: 'Río Missouri 600, San Pedro Garza García, N.L.',
       hours: 'Horario: 10:00 a 20:00 h',
+      phone: '+52 81 1421 3405',
       whatsappKey: 'sucursal-plaza-lua-whatsapp',
       directionsKey: 'sucursal-plaza-lua-llegar',
       mapEmbedUrl:
@@ -232,6 +235,7 @@ export const sucursales: SucursalesContent = {
       name: 'El Uro',
       address: 'Carretera Nacional 4290, Monterrey, N.L.',
       hours: 'Horario: 10:00 a 20:00 h',
+      phone: '+52 81 3470 1123',
       whatsappKey: 'sucursal-el-uro-whatsapp',
       directionsKey: 'sucursal-el-uro-llegar',
       mapEmbedUrl:
@@ -241,6 +245,7 @@ export const sucursales: SucursalesContent = {
       name: 'Plaza Sikara',
       address: 'Paseo de los Leones 1001, Monterrey, N.L.',
       hours: 'Horario: 10:00 a 20:00 h',
+      phone: '+52 81 1153 0695',
       whatsappKey: 'sucursal-plaza-sikara-whatsapp',
       directionsKey: 'sucursal-plaza-sikara-llegar',
       mapEmbedUrl:

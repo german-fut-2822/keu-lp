@@ -60,10 +60,9 @@ enlace resultante se verificó contra la ficha "Muebles Keu El Uro".
 
 Todos los destinos externos abren en una pestaña nueva con `rel="noopener noreferrer"`.
 
-La sección de sucursales incorpora un visor de Google Maps con pestañas accesibles para las cuatro
-ubicaciones. Solo el primer iframe se carga inicialmente; los demás asignan su `src` al seleccionarse
-para evitar cuatro cargas pesadas simultáneas. El selector admite ratón, teclado y flechas izquierda/
-derecha, y conserva los enlaces externos "Cómo llegar" como alternativa.
+La sección de sucursales muestra los cuatro mapas de Google Maps de forma simultánea en una retícula
+4×1 en escritorio, 2×2 en tableta y 1×4 en móvil. Los iframes usan carga diferida nativa y cada
+tarjeta conserva el teléfono, WhatsApp y enlace externo "Cómo llegar" de su ubicación.
 
 ## 4. Identidad visual aplicada
 
@@ -71,8 +70,8 @@ derecha, y conserva los enlaces externos "Cómo llegar" como alternativa.
   `src/styles/tokens.css`). Los grafitos/piedra se reservan para líneas, bordes y texto secundario
   (nunca se redujo todo a beige/nogal).
 - Logotipo original (`src/assets/brand/keu-logo.png`), sin reconstrucción, deformación ni
-  recoloreo. Sobre fondos oscuros (footer; overlay del header mientras se ve el hero) se coloca
-  sobre una **placa neutra** color Lino —nunca con filtros CSS— conforme al PDF.
+  recoloreo. En el header se mantiene sobre una superficie clara translúcida y en el footer sobre
+  el fondo Lino, nunca mediante filtros CSS.
 - Dirección visual: editorial cálida, retículas arquitectónicas (mosaico de colecciones con
   divisores de 1–2 px en vez de tarjetas con sombra/esquinas redondeadas), tipografía con jerarquía
   marcada, fotografía de gran formato como protagonista, un único momento de animación orquestada
@@ -137,7 +136,20 @@ pasar el cursor sobre cada tarjeta del mosaico, fila de sucursal que se ilumina 
 Caramelo al pasar el cursor, zoom suave en imágenes al pasar el cursor, nudge horizontal en los
 CTA de texto. Todo respeta `prefers-reduced-motion`.
 
-## 8. Limitaciones conocidas
+## 8. Ajuste de densidad y consistencia (ronda 3)
+
+- Las seis colecciones usan tarjetas de proporción y altura uniformes: 3 columnas en escritorio,
+  2 en tableta y 1 en móvil, sin traslapes ni piezas protagonistas de tamaño arbitrario.
+- Los cuatro diferenciadores tienen la misma altura y alineación, con un icono lineal propio para
+  reforzar su lectura sin alterar el contenido aprobado.
+- Los cuatro mapas quedan visibles sin pestañas. La tarjeta de proyecto es completamente opaca y
+  se coloca por encima de la fotografía mediante una capa explícita.
+- Se redujo el espaciado vertical global y el alto del header. El footer se amplió con accesos a
+  colecciones, ubicaciones, WhatsApp y teléfonos directos de cada sucursal.
+- La revisión visual se realizó en escritorio (1280×720) y móvil (390×844), sin desbordamiento
+  horizontal.
+
+## 9. Limitaciones conocidas
 
 - Los CTA generales comparten el número principal confirmado por el cliente; los CTA de sucursal
   utilizan los cuatro números directos proporcionados.

@@ -4,242 +4,81 @@ import { sucursales } from '../../data/landing';
 ---
 
 <section class="sucursales section section-seam" id="sucursales">
-  <div class="container sucursales__layout">
+  <div class="container--wide">
     <div class="sucursales__intro reveal">
-      <span class="sucursales__eyebrow" aria-hidden="true">KEU</span>
-      <h2 class="section-heading">{sucursales.heading}</h2>
+      <div>
+        <span class="sucursales__eyebrow" aria-hidden="true">KEU</span>
+        <h2 class="section-heading">{sucursales.heading}</h2>
+      </div>
       <p class="section-intro">{sucursales.paragraph}</p>
     </div>
 
-    <div class="sucursales__content">
-      <ul class="sucursales__list">
-        {
-          sucursales.items.map((item, index) => (
-            <li class="sucursales__item reveal" data-reveal="scale">
-              <span class="sucursales__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <h3 class="sucursales__name">{item.name}</h3>
-              <p class="sucursales__address">{item.address}</p>
-              <p class="sucursales__hours">{item.hours}</p>
-              <div class="sucursales__actions">
-                <Cta linkKey={item.whatsappKey} variant="outline">
-                  Contactar WhatsApp
-                </Cta>
-                <Cta linkKey={item.directionsKey} variant="inline">
-                  Cómo llegar
-                </Cta>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-
-      <div class="map-switcher reveal" data-map-switcher>
-        <div class="map-switcher__tabs" role="tablist" aria-label="Te esperamos en nuestras sucursales">
-          {sucursales.items.map((item, index) => (
-            <button
-              type="button"
-              role="tab"
-              id={`map-tab-${index}`}
-              aria-controls={`map-panel-${index}`}
-              aria-selected={index === 0 ? 'true' : 'false'}
-              tabindex={index === 0 ? 0 : -1}
-              data-map-target={String(index)}
-            >
-              {item.name}
-            </button>
-          ))}
-        </div>
-        <div class="map-switcher__viewport">
-          {sucursales.items.map((item, index) => (
-            <div
-              class="map-switcher__panel"
-              role="tabpanel"
-              id={`map-panel-${index}`}
-              aria-labelledby={`map-tab-${index}`}
-              data-map-panel={String(index)}
-              hidden={index !== 0}
-            >
-              <iframe
-                src={index === 0 ? item.mapEmbedUrl : undefined}
-                data-src={index !== 0 ? item.mapEmbedUrl : undefined}
-                title={`Mapa de ${item.name}`}
-                width="600"
-                height="450"
-                style="border:0;"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
+    <ul class="location-grid">
+      {sucursales.items.map((item, index) => (
+        <li class="location-card reveal" data-reveal="scale">
+          <figure class="location-card__map">
+            <iframe
+              src={item.mapEmbedUrl}
+              title={`Mapa de ${item.name}`}
+              width="600"
+              height="450"
+              style="border:0;"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </figure>
+          <div class="location-card__body">
+            <span class="location-card__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3 class="location-card__name">{item.name}</h3>
+            <p class="location-card__address">{item.address}</p>
+            <p class="location-card__hours">{item.hours}</p>
+            <a class="location-card__phone" href={`tel:${item.phone.replace(/\s/g, '')}`}>{item.phone}</a>
+            <div class="location-card__actions">
+              <Cta linkKey={item.whatsappKey} variant="outline">Contactar WhatsApp</Cta>
+              <Cta linkKey={item.directionsKey} variant="inline">Cómo llegar</Cta>
             </div>
-          ))}
-        </div>
-      </div>
-    </div>
+          </div>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
-  .sucursales {
-    background: linear-gradient(135deg, #242321, var(--color-grafito) 58%, #201b18);
-    padding-block: var(--space-xl);
-  }
-
-  .sucursales__layout { display: grid; grid-template-columns: minmax(17rem,.7fr) minmax(0,1.3fr); gap: var(--space-xl); align-items: start; }
-
-  .sucursales .section-heading,
-  .sucursales .section-intro {
-    color: var(--text-heading-on-dark);
-  }
-
-  .sucursales .section-intro {
-    color: var(--text-on-dark);
-  }
-
-  .sucursales__intro {
-    position: sticky;
-    top: 8rem;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-  }
-
+  .sucursales { background: linear-gradient(135deg, #242321, var(--color-grafito) 58%, #201b18); }
+  .sucursales__intro { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: var(--space-xl); margin-bottom: var(--space-lg); }
+  .sucursales__intro > div { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .sucursales .section-heading { max-width: 13ch; color: var(--color-lino); }
+  .sucursales .section-intro { justify-self: end; color: #d7c0ac; }
   .sucursales__eyebrow { display: flex; align-items: center; gap: var(--space-sm); color: var(--color-caramelo); font-family: var(--font-editorial); font-style: italic; font-size: var(--fs-600); }
   .sucursales__eyebrow::after { content: ''; width: 4rem; height: 1px; background: currentColor; }
 
-  .sucursales__list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: var(--space-sm);
+  .location-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-sm); }
+  .location-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--border-hairline-on-dark); background: rgba(247,231,215,.045); transition: transform var(--duration-base) var(--ease-editorial), border-color var(--duration-base) var(--ease-editorial), background var(--duration-base) var(--ease-editorial); }
+  .location-card:hover { transform: translateY(-6px); border-color: rgba(201,151,114,.62); background: rgba(173,124,90,.1); }
+  .location-card__map { position: relative; width: 100%; aspect-ratio: 4 / 3; margin: 0; overflow: hidden; border-bottom: 1px solid var(--border-hairline-on-dark); background: #171717; }
+  .location-card__map::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(247,231,215,.08); }
+  .location-card__map iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.78) sepia(.08); }
+  .location-card__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem,2vw,2rem); }
+  .location-card__number { color: var(--color-piedra); font-size: var(--fs-200); letter-spacing: .18em; }
+  .location-card__name { margin-top: var(--space-sm); color: var(--color-caramelo); font-family: var(--font-editorial); font-style: italic; font-size: clamp(1.65rem,2vw,2.25rem); }
+  .location-card__address { margin-top: var(--space-sm); color: #ead5c1; font-size: var(--fs-300); line-height: 1.6; }
+  .location-card__hours { margin-top: var(--space-xs); color: #beb3aa; font-size: var(--fs-300); }
+  .location-card__phone { margin-top: .4rem; color: var(--color-arena); font-size: var(--fs-300); text-decoration: none; border-bottom: 1px solid transparent; }
+  .location-card__phone:hover { border-color: currentColor; }
+  .location-card__actions { width: 100%; margin-top: auto; padding-top: var(--space-md); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); color: var(--color-lino); }
+  .sucursales :global(.cta--outline) { width: 100%; justify-content: center; border-color: var(--border-hairline-on-dark); color: var(--color-lino); }
+  .sucursales :global(.cta--inline) { color: #d7c0ac; }
+
+  @media (max-width: 72rem) {
+    .location-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .location-card__map { aspect-ratio: 16 / 9; }
   }
-
-  .sucursales__content { min-width: 0; }
-
-  .sucursales__item {
-    position: relative;
-    min-height: 20rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: clamp(1.5rem,2.8vw,2.75rem);
-    border: 1px solid var(--border-hairline-on-dark);
-    background: rgba(247,231,215,.035);
-    transition:
-      border-color var(--duration-base) var(--ease-editorial),
-      background-color var(--duration-base) var(--ease-editorial),
-      transform var(--duration-base) var(--ease-editorial);
-  }
-
-  .sucursales__item:hover {
-    border-color: rgba(201,151,114,.6);
-    background: rgba(173,124,90,.1);
-    transform: translateY(-7px);
-  }
-
-  .sucursales__number { color: var(--color-piedra); font-size: var(--fs-200); letter-spacing: .18em; margin-bottom: auto; }
-
-  .sucursales__name {
-    font-family: var(--font-editorial);
-    font-style: italic;
-    font-weight: 600;
-    font-size: clamp(1.8rem,2.5vw,2.8rem);
-    color: var(--color-caramelo);
-  }
-
-  .sucursales__address {
-    margin-top: var(--space-md);
-    font-size: var(--fs-300);
-    color: #ead5c1;
-    line-height: 1.65;
-  }
-
-  .sucursales__hours {
-    font-size: var(--fs-300);
-    margin-top: var(--space-xs);
-    color: #beb3aa;
-  }
-
-  .sucursales__actions {
-    margin-top: var(--space-md);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-xs);
-    color: var(--text-heading-on-dark);
-  }
-
-  .sucursales :global(.cta--outline) {
-    border-color: var(--border-hairline-on-dark);
-    color: var(--text-heading-on-dark);
-  }
-
-  .sucursales :global(.cta--inline) {
-    color: var(--text-on-dark);
-  }
-
-  .map-switcher { margin-top: var(--space-lg); border: 1px solid var(--border-hairline-on-dark); background: #171717; }
-  .map-switcher__tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border-hairline-on-dark); }
-  .map-switcher__tabs button { position: relative; min-height: 4rem; padding: .8rem 1rem; border: 0; border-inline-end: 1px solid var(--border-hairline-on-dark); background: transparent; color: #c8b9ac; font-size: var(--fs-200); font-weight: 600; cursor: pointer; transition: color var(--duration-fast) var(--ease-editorial), background var(--duration-fast) var(--ease-editorial); }
-  .map-switcher__tabs button:last-child { border-inline-end: 0; }
-  .map-switcher__tabs button::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--color-caramelo); transform: scaleX(0); transition: transform var(--duration-base) var(--ease-editorial); }
-  .map-switcher__tabs button:hover { color: var(--color-lino); background: rgba(247,231,215,.04); }
-  .map-switcher__tabs button[aria-selected='true'] { color: var(--color-lino); background: rgba(173,124,90,.12); }
-  .map-switcher__tabs button[aria-selected='true']::after { transform: scaleX(1); }
-  .map-switcher__viewport { position: relative; aspect-ratio: 16 / 8.5; min-height: 30rem; overflow: hidden; }
-  .map-switcher__panel { position: absolute; inset: 0; }
-  .map-switcher__panel[hidden] { display: none; }
-  .map-switcher iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.78) sepia(.08); }
-
-  @media (max-width: 56rem) {
-    .sucursales__layout { grid-template-columns: 1fr; }
-    .sucursales__intro { position: static; }
-  }
-  @media (max-width: 38rem) {
-    .sucursales__list { grid-template-columns: 1fr; }
-    .sucursales__item { min-height: 21rem; }
-    .map-switcher__tabs { grid-template-columns: repeat(2, 1fr); }
-    .map-switcher__tabs button:nth-child(2) { border-inline-end: 0; }
-    .map-switcher__tabs button:nth-child(-n+2) { border-bottom: 1px solid var(--border-hairline-on-dark); }
-    .map-switcher__viewport { aspect-ratio: 4 / 5; min-height: 0; }
+  @media (max-width: 46rem) {
+    .sucursales__intro { grid-template-columns: 1fr; gap: var(--space-md); }
+    .sucursales .section-intro { justify-self: start; }
+    .location-grid { grid-template-columns: 1fr; }
+    .location-card__map { aspect-ratio: 4 / 3; }
   }
 </style>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-map-switcher]').forEach((switcher) => {
-    const tabs = Array.from(switcher.querySelectorAll<HTMLButtonElement>('[data-map-target]'));
-    const panels = Array.from(switcher.querySelectorAll<HTMLElement>('[data-map-panel]'));
-
-    const activate = (selectedTab: HTMLButtonElement) => {
-      const target = selectedTab.dataset.mapTarget;
-
-      tabs.forEach((tab) => {
-        const isSelected = tab === selectedTab;
-        tab.setAttribute('aria-selected', String(isSelected));
-        tab.tabIndex = isSelected ? 0 : -1;
-      });
-
-      panels.forEach((panel) => {
-        const isSelected = panel.dataset.mapPanel === target;
-        panel.hidden = !isSelected;
-
-        if (isSelected) {
-          const frame = panel.querySelector<HTMLIFrameElement>('iframe');
-          if (frame && !frame.hasAttribute('src') && frame.dataset.src) {
-            frame.src = frame.dataset.src;
-          }
-        }
-      });
-    };
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => activate(tab));
-      tab.addEventListener('keydown', (event) => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-        event.preventDefault();
-        const direction = event.key === 'ArrowRight' ? 1 : -1;
-        const next = tabs[(index + direction + tabs.length) % tabs.length];
-        activate(next);
-        next.focus();
-      });
-    });
-  });
-</script>

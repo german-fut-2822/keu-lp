@@ -1,57 +1,65 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../../assets/brand/keu-logo.png';
+import { seleccion, sucursales } from '../../data/landing';
+import { pendingLinks } from '../../data/links';
 ---
 
 <footer class="site-footer section-seam">
-  <div class="container site-footer__inner">
-    <Image src={logo} alt="Muebles KEU" width={104} height={60} loading="lazy" />
-    <nav class="site-footer__nav" aria-label="Secciones de la página">
-      <a href="#seleccion">Nuestra selección</a>
-      <a href="#sucursales">Te esperamos en nuestras sucursales</a>
-      <a href="#proyecto">Acompañamos tu proyecto</a>
+  <div class="container--wide site-footer__grid">
+    <a href="#top" class="site-footer__brand" aria-label="Muebles KEU — inicio">
+      <Image src={logo} alt="Muebles KEU" width={132} height={76} loading="lazy" />
+    </a>
+
+    <nav class="site-footer__column" aria-label="Nuestra selección">
+      <h2>Nuestra selección</h2>
+      <ul>
+        {seleccion.items.map((item) => (
+          <li><a href={pendingLinks[item.ctaKey] ?? '#'} target="_blank" rel="noopener noreferrer">{item.name}</a></li>
+        ))}
+      </ul>
     </nav>
+
+    <nav class="site-footer__column" aria-label="Te esperamos en nuestras sucursales">
+      <h2>Te esperamos en nuestras sucursales</h2>
+      <ul>
+        {sucursales.items.map((item) => (
+          <li><a href={pendingLinks[item.directionsKey] ?? '#'} target="_blank" rel="noopener noreferrer">{item.name}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-footer__column">
+      <h2>Contactar WhatsApp</h2>
+      <ul>
+        {sucursales.items.map((item) => (
+          <li>
+            <a href={pendingLinks[item.whatsappKey] ?? '#'} target="_blank" rel="noopener noreferrer">
+              <span>{item.name}</span>
+              <span>{item.phone}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </footer>
 
 <style>
-  .site-footer {
-    background: #ead7c4;
-    color: var(--text-body);
-    padding-block: var(--space-xl);
+  .site-footer { background: #ead7c4; color: var(--color-chocolate); padding-block: clamp(3.5rem,5vw,5.5rem); }
+  .site-footer__grid { display: grid; grid-template-columns: .75fr 1fr 1.35fr 1.15fr; gap: clamp(2rem,4vw,5rem); align-items: start; }
+  .site-footer__brand { display: inline-flex; width: fit-content; padding: var(--space-sm); border: 1px solid rgba(57,31,15,.16); background: rgba(255,250,243,.38); }
+  .site-footer__brand :global(img) { width: 120px; height: auto; }
+  .site-footer__column h2 { min-height: 2.7rem; margin: 0 0 var(--space-md); color: var(--color-chocolate); font-family: var(--font-body); font-size: var(--fs-300); letter-spacing: .02em; }
+  .site-footer__column ul { display: grid; gap: .75rem; }
+  .site-footer__column a { display: flex; flex-direction: column; gap: .18rem; width: fit-content; color: var(--color-nogal); font-size: var(--fs-300); line-height: 1.45; text-decoration: none; border-bottom: 1px solid transparent; transition: color var(--duration-fast) var(--ease-editorial), border-color var(--duration-fast) var(--ease-editorial); }
+  .site-footer__column a:hover { color: var(--color-chocolate); border-color: var(--color-caramelo); }
+  .site-footer__column a span:last-child { color: var(--color-madera); font-size: var(--fs-200); }
+  @media (max-width: 64rem) {
+    .site-footer__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   }
-
-  .site-footer__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-  }
-
-  .site-footer__nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-    font-size: var(--fs-300);
-  }
-
-  .site-footer__inner :global(img) { width: 118px; }
-
-  @media (max-width: 42rem) {
-    .site-footer__inner { align-items: flex-start; flex-direction: column; }
-    .site-footer__nav { flex-direction: column; gap: var(--space-sm); }
-  }
-
-  .site-footer__nav a {
-    text-decoration: none;
-    color: var(--text-body);
-    border-bottom: 1px solid transparent;
-    transition: color var(--duration-fast) var(--ease-editorial), border-color var(--duration-fast) var(--ease-editorial);
-  }
-
-  .site-footer__nav a:hover {
-    color: var(--color-caramelo);
-    border-color: currentColor;
+  @media (max-width: 38rem) {
+    .site-footer__grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+    .site-footer__column h2 { min-height: 0; margin-bottom: var(--space-sm); }
   }
 </style>

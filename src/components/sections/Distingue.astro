@@ -14,6 +14,20 @@ import { distingue } from '../../data/landing';
         distingue.items.map((item, index) => (
           <li class="distingue__item reveal" style={`--delay: ${index * 90}ms`}>
             <span class="distingue__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span class="distingue__icon" aria-hidden="true">
+              {index === 0 && (
+                <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17Z"/></svg>
+              )}
+              {index === 1 && (
+                <svg viewBox="0 0 48 48"><path d="M9 21 24 9l15 12v18H9V21Z"/><path d="M16 39V27h16v12M6 21h36"/></svg>
+              )}
+              {index === 2 && (
+                <svg viewBox="0 0 48 48"><path d="M8 10h32v23H21l-9 7v-7H8V10Z"/><path d="M15 20h18M15 26h12"/></svg>
+              )}
+              {index === 3 && (
+                <svg viewBox="0 0 48 48"><path d="m24 7 16 9-16 9L8 16l16-9Z"/><path d="m8 24 16 9 16-9M8 32l16 9 16-9"/></svg>
+              )}
+            </span>
             <h3 class="distingue__title">{item.title}</h3>
             <p class="distingue__description">{item.description}</p>
           </li>
@@ -33,7 +47,7 @@ import { distingue } from '../../data/landing';
       linear-gradient(90deg, rgba(247,231,215,.035) 1px, transparent 1px),
       var(--color-grafito);
     background-size: 5rem 5rem;
-    padding-block: var(--space-2xl);
+    padding-block: clamp(4rem, 6vw, 6.5rem);
   }
 
   .distingue__glow {
@@ -68,7 +82,7 @@ import { distingue } from '../../data/landing';
   }
 
   .distingue__item {
-    min-height: 18rem;
+    min-height: 19rem;
     padding: clamp(1.35rem,2.2vw,2.25rem);
     border: 1px solid var(--border-hairline-on-dark);
     background: rgba(247,231,215,.035);
@@ -78,8 +92,10 @@ import { distingue } from '../../data/landing';
   }
 
   .distingue__item:hover { transform: translateY(-10px); background: rgba(173,124,90,.12); border-color: rgba(201,151,114,.55); }
-  .distingue__item:nth-child(even) { margin-top: var(--space-lg); }
   .distingue__number { display: block; color: var(--color-caramelo); font-size: var(--fs-200); letter-spacing: .18em; margin-bottom: var(--space-lg); }
+
+  .distingue__icon { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; margin-bottom: var(--space-md); color: var(--color-caramelo); border: 1px solid rgba(201,151,114,.42); }
+  .distingue__icon svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
   .distingue__item::after {
     content: '';
@@ -106,7 +122,7 @@ import { distingue } from '../../data/landing';
     .distingue__list {
       grid-template-columns: repeat(2, 1fr);
     }
-    .distingue__item:nth-child(even) { margin-top: 0; }
+    .distingue__item { min-height: 18rem; }
   }
 
   @media (max-width: 36rem) {

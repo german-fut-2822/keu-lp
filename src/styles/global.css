@@ -175,7 +175,7 @@ ul {
 }
 
 .section {
-  padding-block: var(--space-2xl);
+  padding-block: clamp(4rem, 6vw, 6.5rem);
 }
 
 .section-heading {
@@ -228,7 +228,7 @@ ul {
 }
 
 @media (max-width: 46rem) {
-  .section { padding-block: var(--space-xl); }
+  .section { padding-block: clamp(3.25rem, 12vw, 4.5rem); }
   .section-seam::before { inset-inline-start: var(--content-pad); }
 }
 

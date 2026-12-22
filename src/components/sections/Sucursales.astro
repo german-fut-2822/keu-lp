@@ -48,7 +48,7 @@ import { sucursales } from '../../data/landing';
 </section>
 
 <style>
-  .sucursales { background: linear-gradient(135deg, var(--color-caramelo), var(--color-arena) 75%); }
+  .sucursales { background: var(--bg-surface-raised); }
   .sucursales__intro { display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-lg); }
   .sucursales__intro > div { display: flex; flex-direction: column; gap: var(--space-sm); }
   .sucursales .section-heading { max-width: 20ch; color: var(--color-chocolate); }
@@ -57,15 +57,13 @@ import { sucursales } from '../../data/landing';
   .sucursales__eyebrow::after { content: ''; width: 4rem; height: 1px; background: currentColor; }
 
   /*
-    Se invierten los roles: el fondo de la sección toma el café/caramelo
-    (el tono "claro" que antes tenían las tarjetas) y las tarjetas se
-    quedan fijas en el oscuro (nogal) que ya tenían, para que resalten
-    como recuadros definidos sobre el nuevo fondo café.
+    Fondo blanco con tarjetas café oscuro (chocolate), según referencia
+    de Selene: más contraste y un café más profundo que el nogal anterior.
   */
   .location-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-md); }
   .location-card {
     min-width: 0; display: flex; flex-direction: column;
-    background: var(--color-nogal);
+    background: rgb(28, 20, 14);
     border: 1px solid rgba(57,31,15,.35);
     box-shadow: var(--shadow-soft);
     transition: transform var(--duration-base) var(--ease-editorial), border-color var(--duration-base) var(--ease-editorial);

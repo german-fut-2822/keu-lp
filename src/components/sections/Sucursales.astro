@@ -48,31 +48,57 @@ import { sucursales } from '../../data/landing';
 </section>
 
 <style>
-  .sucursales { background: linear-gradient(180deg, var(--color-lino), #efe0d1); }
+  .sucursales { background: linear-gradient(135deg, var(--color-grafito), var(--color-chocolate) 75%); }
   .sucursales__intro { display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-lg); }
   .sucursales__intro > div { display: flex; flex-direction: column; gap: var(--space-sm); }
-  .sucursales .section-heading { max-width: 20ch; color: var(--text-heading); }
-  .sucursales .section-intro { color: var(--text-body); }
+  .sucursales .section-heading { max-width: 20ch; color: var(--color-lino); }
+  .sucursales .section-intro { color: #d7c0ac; }
   .sucursales__eyebrow { display: flex; align-items: center; gap: var(--space-sm); color: var(--color-caramelo); font-family: var(--font-editorial); font-style: italic; font-size: var(--fs-600); }
   .sucursales__eyebrow::after { content: ''; width: 4rem; height: 1px; background: currentColor; }
 
+  /*
+    Las tarjetas toman los mismos dos tonos que el botón sólido (cta--solid):
+    caramelo en reposo, nogal en hover. Así resaltan contra el fondo oscuro
+    de la sección sin introducir un color nuevo, y el texto interno se
+    invierte (oscuro sobre caramelo, claro sobre nogal) para seguir siendo
+    legible en ambos estados.
+  */
   .location-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-md); }
-  .location-card { min-width: 0; display: flex; flex-direction: column; background: linear-gradient(165deg, var(--color-chocolate), var(--color-nogal)); border: 1px solid rgba(57,31,15,.18); box-shadow: var(--shadow-soft); transition: transform var(--duration-base) var(--ease-editorial), background var(--duration-base) var(--ease-editorial), border-color var(--duration-base) var(--ease-editorial); }
-  .location-card:hover { transform: translateY(-6px); background: linear-gradient(165deg, var(--color-nogal), var(--color-madera)); border-color: var(--color-caramelo); }
+  .location-card {
+    --card-heading: var(--color-chocolate);
+    --card-body: var(--color-chocolate);
+    --card-muted: var(--color-chocolate);
+    --card-border: rgba(57,31,15,.3);
+    --card-outline-border: rgba(57,31,15,.4);
+    min-width: 0; display: flex; flex-direction: column;
+    background: var(--color-caramelo);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-soft);
+    transition: transform var(--duration-base) var(--ease-editorial), background-color var(--duration-base) var(--ease-editorial), border-color var(--duration-base) var(--ease-editorial);
+  }
+  .location-card:hover {
+    --card-heading: var(--color-lino);
+    --card-body: #ead5c1;
+    --card-muted: #beb3aa;
+    --card-border: rgba(247,231,215,.22);
+    --card-outline-border: var(--border-hairline-on-dark);
+    transform: translateY(-6px);
+    background: var(--color-nogal);
+  }
   .location-card__map { position: relative; width: 100%; aspect-ratio: 4 / 3; margin: 0; overflow: hidden; background: #171717; }
   .location-card__map::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(247,231,215,.14); }
   .location-card__map iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.78) sepia(.08); }
   .location-card__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem,2vw,2rem); }
-  .location-card__name { color: var(--color-caramelo); font-family: var(--font-editorial); font-style: italic; font-size: clamp(1.65rem,2vw,2.25rem); }
-  .location-card__address { margin-top: var(--space-sm); color: #ead5c1; font-size: var(--fs-300); line-height: 1.6; }
-  .location-card__hours { margin-top: var(--space-xs); color: #beb3aa; font-size: var(--fs-300); }
-  .location-card__phone { margin-top: .4rem; color: var(--color-arena); font-size: var(--fs-300); text-decoration: none; border-bottom: 1px solid transparent; }
+  .location-card__name { color: var(--card-heading); font-family: var(--font-editorial); font-style: italic; font-size: clamp(1.65rem,2vw,2.25rem); transition: color var(--duration-base) var(--ease-editorial); }
+  .location-card__address { margin-top: var(--space-sm); color: var(--card-body); font-size: var(--fs-300); line-height: 1.6; transition: color var(--duration-base) var(--ease-editorial); }
+  .location-card__hours { margin-top: var(--space-xs); color: var(--card-muted); font-size: var(--fs-300); transition: color var(--duration-base) var(--ease-editorial); }
+  .location-card__phone { margin-top: .4rem; color: var(--card-body); font-size: var(--fs-300); text-decoration: none; border-bottom: 1px solid transparent; transition: color var(--duration-base) var(--ease-editorial); }
   .location-card__phone:hover { border-color: currentColor; }
   .location-card__pin { width: .95em; height: .95em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .sucursales :global(.location-card__directions) { margin-top: var(--space-sm); }
-  .location-card__actions { width: 100%; margin-top: auto; padding-top: var(--space-md); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); color: var(--color-lino); }
-  .sucursales :global(.cta--outline) { width: 100%; justify-content: center; border-color: var(--border-hairline-on-dark); color: var(--color-lino); }
-  .sucursales :global(.cta--inline) { color: #d7c0ac; }
+  .location-card__actions { width: 100%; margin-top: auto; padding-top: var(--space-md); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
+  .sucursales :global(.cta--outline) { width: 100%; justify-content: center; border-color: var(--card-outline-border); color: var(--card-heading); }
+  .sucursales :global(.cta--inline) { color: var(--card-body); }
 
   @media (max-width: 72rem) {
     .location-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }

@@ -150,7 +150,7 @@ export const seleccion: SeleccionContent = {
       ctaLabel: 'Pregunta por esta colección →',
       ctaKey: 'coleccion-sillas',
       image: coleccionSillas,
-      imageAlt: 'Silla de comedor tapizada en tela crema con estructura de metal negro y latón',
+      imageAlt: 'Silla de comedor tapizada en boucle color hueso con patas de madera oscura, en el showroom KEU',
       featured: false,
     },
     {

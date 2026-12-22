@@ -2,16 +2,6 @@
 import { Image } from 'astro:assets';
 import Cta from '../ui/Cta.astro';
 import { seleccion } from '../../data/landing';
-import sillasAmbiente from '../../assets/images/sillas-ambiente.jpg';
-
-/**
- * "Sillas" es la única foto de catálogo recortada en estudio (fondo blanco
- * plano, ver ASSET_SOURCES.md), a diferencia del resto que son ambientes
- * completos. En vez de un fondo plano, se le coloca detrás una fotografía
- * real de showroom KEU (desenfocada, para que no compita con el producto);
- * el blanco del recorte se funde con ella vía mix-blend-mode.
- */
-const studioCards = new Set(['Sillas']);
 ---
 
 <section class="seleccion section section-seam" id="seleccion">
@@ -21,28 +11,19 @@ const studioCards = new Set(['Sillas']);
       <p class="section-intro">{seleccion.paragraph}</p>
     </div>
     <ul class="gallery">
-      {seleccion.items.map((item, index) => {
-        const isStudio = studioCards.has(item.name);
-        return (
-          <li class={`gallery__item gallery__item--${index + 1} reveal`} data-reveal="scale">
-            <article class={`collection-card ${isStudio ? 'collection-card--studio' : ''}`}>
-              {isStudio && (
-                <>
-                  <Image src={sillasAmbiente} alt="" width={900} height={900} loading="lazy" class="collection-card__backdrop" />
-                  <div class="collection-card__ground" aria-hidden="true"></div>
-                </>
-              )}
-              <Image src={item.image} alt={item.imageAlt} width={1122} height={1402} loading="lazy" class="collection-card__image" />
-              <div class="collection-card__veil" aria-hidden="true"></div>
-              <div class="collection-card__body">
-                <h3>{item.name}</h3>
-                <p>{item.description}</p>
-                <Cta linkKey={item.ctaKey} variant="inline">{item.ctaLabel}</Cta>
-              </div>
-            </article>
-          </li>
-        );
-      })}
+      {seleccion.items.map((item, index) => (
+        <li class={`gallery__item gallery__item--${index + 1} reveal`} data-reveal="scale">
+          <article class="collection-card">
+            <Image src={item.image} alt={item.imageAlt} width={1122} height={1402} loading="lazy" class="collection-card__image" />
+            <div class="collection-card__veil" aria-hidden="true"></div>
+            <div class="collection-card__body">
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+              <Cta linkKey={item.ctaKey} variant="inline">{item.ctaLabel}</Cta>
+            </div>
+          </article>
+        </li>
+      ))}
     </ul>
   </div>
 </section>
@@ -60,27 +41,6 @@ const studioCards = new Set(['Sillas']);
   .collection-card :global(.collection-card__image) { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-editorial), filter .8s var(--ease-editorial); }
   .collection-card:hover :global(.collection-card__image), .collection-card:focus-within :global(.collection-card__image) { transform: scale(1.055); filter: saturate(1.05) contrast(1.03); }
   .collection-card__veil { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(41,41,41,.05) 25%, rgba(41,41,41,.94) 100%); }
-
-  /* Fondo real para la ficha de producto recortado en estudio (Sillas): en vez de
-     un color plano, una fotografía auténtica de showroom KEU desenfocada detrás
-     del producto. El blanco del recorte se funde con ella vía mix-blend-mode, en
-     vez de mostrarse como un rectángulo blanco ajeno al resto de las fotografías
-     ambientadas del mosaico. */
-  .collection-card--studio { background: var(--color-grafito); }
-  .collection-card--studio :global(.collection-card__backdrop) {
-    position: absolute; z-index: -4; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: 60% 92%;
-    transform: scale(1.8); filter: blur(22px) saturate(1.1) brightness(.88);
-  }
-  /* Sombra de contacto: sin ella el producto recortado se ve "flotando"
-     sobre el fondo en vez de apoyado en él. */
-  .collection-card--studio .collection-card__ground {
-    position: absolute; z-index: -3; inset-inline: 18%; inset-block-end: 11%; height: 12%;
-    background: radial-gradient(50% 100% at 50% 50%, rgba(20,16,12,.5), transparent 75%);
-  }
-  .collection-card--studio :global(.collection-card__image) { object-fit: contain; box-sizing: border-box; padding: 9% 13%; mix-blend-mode: multiply; }
-  .collection-card--studio:hover :global(.collection-card__image),
-  .collection-card--studio:focus-within :global(.collection-card__image) { transform: scale(1.03); filter: none; }
   .collection-card__body { position: absolute; z-index: 3; inset: auto 0 0; padding: clamp(1.35rem,2.4vw,2.5rem); display: grid; gap: .7rem; color: var(--color-lino); }
   .collection-card__body h3 { color: var(--color-lino); font-size: var(--fs-700); }
   .collection-card__body p { color: #f2dfce; font-size: var(--fs-300); line-height: 1.6; }

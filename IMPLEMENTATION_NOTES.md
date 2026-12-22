@@ -216,3 +216,27 @@ degradado de color. Se investigó cada caso por separado en vez de aplicar el mi
     una zona de piso limpia de la misma foto (sin otro mueble reconocible al desenfocar más fuerte),
     y se agregó una sombra de contacto (`.collection-card__ground`, un degradado radial oscuro) bajo
     las patas de la silla para que se vea apoyada en el fondo, no sobrepuesta.
+  - **Reemplazado en la ronda 6** (ver abajo): aun con el ajuste, el cliente no quedó conforme con
+    el resultado de recorte + fondo desenfocado compuesto. Se mantiene solo como antecedente.
+
+## 12. Sillas como foto real completa, igual que Exterior (ronda 6)
+
+El cliente pidió explícitamente que Sillas se viera "como Exterior": una fotografía real completa,
+no un recorte de estudio compuesto sobre un fondo (por bien resuelto que estuviera el fondo). Se
+abandona por completo el enfoque de recorte + fondo + `mix-blend-mode` de las rondas 1 y 5.
+
+- Se reemplazó `src/assets/images/coleccion-sillas.jpg` por la misma fotografía real de showroom
+  KEU usada como fondo en la ronda 5 (`https://www.keu.mx/cdn/shop/files/863CFDB4-...jpg`, producto
+  Silla Amari, sin recortar ni desenfocar), siguiendo el mismo patrón ya aplicado a Exterior en la
+  ronda 5: una sola foto real a pantalla completa, sin composición.
+- Se eliminó por completo el tratamiento especial de tarjeta "estudio" de `Seleccion.astro`
+  (`collection-card--studio`, `collection-card__backdrop`, `collection-card__ground`,
+  `mix-blend-mode`) y el archivo `src/assets/images/sillas-ambiente.jpg`, que ya no se usa. Las seis
+  tarjetas del mosaico vuelven a ser visualmente idénticas entre sí (misma estructura de
+  `collection-card`, sin casos especiales).
+- Se actualizó el `imageAlt` de "Sillas" en `src/data/landing.ts` para describir la foto real (antes
+  describía la silla con marco de metal y latón del recorte de estudio, que ya no se usa). El texto
+  editorial visible (encabezado, descripción, CTA) no cambió.
+- Esto reemplaza explícitamente la decisión original de la ronda 1 (alternar ambientes completos
+  con un detalle de producto, punto 5 del PDF de línea gráfica): el cliente prefirió consistencia
+  visual total entre las seis tarjetas por sobre esa variación de composición.

@@ -17,8 +17,7 @@ explícitos (previene CLS) y `loading="lazy"` salvo la imagen del hero y el logo
 | `src/assets/images/coleccion-salas.jpg` | `https://www.keu.mx/cdn/shop/files/mesadecentrogizelleambientada.png` (Mesa de Centro Gizelle, ambientada) | Nuestra selección → Salas | Ambiente completo (sala de noche) | Sala de noche con sofá de piel negra, mesa de centro de mármol y vista a la ciudad |
 | `src/assets/images/coleccion-comedores.jpg` | `https://www.keu.mx/cdn/shop/files/mesa_comedor_linden_marmol_resina.png` (Mesa Linden) | Nuestra selección → Comedores | Ambiente completo (comedor) | Mesa de comedor redonda de madera con cubierta de mármol junto a un aparador |
 | `src/assets/images/coleccion-recamaras.jpg` | `https://www.keu.mx/cdn/shop/files/camaestelleambientada.png` (Cama Estelle, ambientada) | Nuestra selección → Recámaras | Ambiente completo (recámara) | Recámara cálida con cama king size tapizada en tono arena y buró de madera |
-| `src/assets/images/coleccion-sillas.jpg` | `https://www.keu.mx/cdn/shop/collections/132_...png` (ficha de colección "Sillas") | Nuestra selección → Sillas | Detalle de producto (silla), recortado en estudio sobre fondo blanco | Silla de comedor tapizada en tela crema con estructura de metal negro y latón |
-| `src/assets/images/sillas-ambiente.jpg` | `https://www.keu.mx/cdn/shop/files/863CFDB4-43E4-4F9B-9FF0-8B40B03F778C.jpg` (foto real de showroom, producto Silla Amari) | Nuestra selección → Sillas (fondo) | Ambiente real (piso de showroom), usado desenfocado como fondo detrás del recorte de estudio de arriba | Decorativo (`alt=""`); no se presenta como ambientación de la silla mostrada, solo como textura de piso de showroom |
+| `src/assets/images/coleccion-sillas.jpg` | `https://www.keu.mx/cdn/shop/files/863CFDB4-43E4-4F9B-9FF0-8B40B03F778C.jpg` (foto real de showroom, producto Silla Amari; reemplaza la v1/v2 de esta tabla, un recorte de estudio sobre fondo blanco de otra silla — ver `IMPLEMENTATION_NOTES.md`, ronda 6) | Nuestra selección → Sillas | Ambiente real (foto de showroom, sin recortar) | Silla de comedor tapizada en boucle color hueso con patas de madera oscura, en el showroom KEU |
 | `src/assets/images/coleccion-ocasional.jpg` | `https://www.keu.mx/cdn/shop/files/mesaslivornoambientada.png` (Mesas Livorno, ambientada) | Nuestra selección → Ocasional | Ambiente completo (sala, mesas de centro) | Sala con sofá seccional gris y dos mesas de centro redondas de mármol |
 | `src/assets/images/coleccion-exterior.jpg` | `https://www.keu.mx/cdn/shop/files/salamali.png` (Sala Mali, foto ambientada real; corrige la v1 de esta tabla, que había tomado por error `set_sala_exterior_mali.png`, un recorte de estudio del mismo producto) | Nuestra selección → Exterior | Ambiente completo (terraza) | Terraza al atardecer con sala de exterior en fibra tejida y cojines color arena |
 | `src/assets/images/personaliza-comedor.jpg` | `https://www.keu.mx/cdn/shop/files/amaraambientada.png` (Mesa Amara, extensible, ambientada) | Personaliza tu comedor o tu cama | Ambiente completo (comedor) | Mesa de comedor extensible de madera con sillas tapizadas en tono crema |
@@ -33,14 +32,12 @@ explícitos (previene CLS) y `loading="lazy"` salvo la imagen del hero y el logo
 - Se evitaron deliberadamente los archivos cuyo nombre indica origen con IA generativa de imagen
   (p. ej. variantes "ChatGPT_Image_..." usadas como miniatura de categoría en `keu.mx`), conforme a
   la prohibición de usar IA para representar piezas que aparenten ser reales.
-- Se alternan ambientes completos (salas, comedores, recámaras, terraza) con un detalle de producto
-  (silla), siguiendo el criterio de composición del PDF de línea gráfica (punto 5).
+- Las seis tarjetas de "Nuestra selección" son ahora ambientes completos (ver
+  `IMPLEMENTATION_NOTES.md`, rondas 5 y 6): el criterio original de alternar un detalle de producto
+  recortado en estudio (Sillas) con ambientes completos, del PDF de línea gráfica (punto 5), se
+  dejó de aplicar a petición expresa del cliente, que pidió un fondo real para esa tarjeta en vez de
+  un recorte de estudio.
 - El logotipo se usa tal cual se obtuvo del sitio oficial, solo redimensionado (sin recorte de
   proporciones, sin recoloreo, sin filtros). Sobre fondos oscuros (footer, overlay del header en el
   hero) se coloca sobre una placa neutra color Lino en vez de aplicarle un filtro CSS, conforme al
   PDF de línea gráfica.
-- `sillas-ambiente.jpg`: fondo desenfocado de la tarjeta "Sillas" (ver `IMPLEMENTATION_NOTES.md`,
-  ronda 5). Es una fotografía real de showroom KEU (no generada), pero de otro producto (Silla
-  Amari) que el recorte de estudio mostrado en primer plano (`coleccion-sillas.jpg`); se usa
-  desenfocada únicamente como textura de piso/ambiente de showroom, marcada `alt=""` para no
-  implicar que es la ambientación de la silla exhibida.

@@ -210,3 +210,9 @@ degradado de color. Se investigó cada caso por separado en vez de aplicar el mi
   showroom, `alt=""`). El blanco del recorte en primer plano se sigue fundiendo con ese fondo vía
   `mix-blend-mode: multiply`. No se generó ni editó ninguna imagen con IA, conforme a la
   prohibición registrada en `ASSET_SOURCES.md`.
+  - **Ajuste**: la primera versión de este fondo (recorte del centro de la foto, desenfoque leve)
+    dejaba ver la silueta de otra silla detrás de la que se exhibe, como un "fantasma" borroso, y
+    el producto se veía flotando, sin sombra de apoyo. Se corrigió recortando y haciendo zoom sobre
+    una zona de piso limpia de la misma foto (sin otro mueble reconocible al desenfocar más fuerte),
+    y se agregó una sombra de contacto (`.collection-card__ground`, un degradado radial oscuro) bajo
+    las patas de la silla para que se vea apoyada en el fondo, no sobrepuesta.

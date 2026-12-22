@@ -27,7 +27,10 @@ const studioCards = new Set(['Sillas']);
           <li class={`gallery__item gallery__item--${index + 1} reveal`} data-reveal="scale">
             <article class={`collection-card ${isStudio ? 'collection-card--studio' : ''}`}>
               {isStudio && (
-                <Image src={sillasAmbiente} alt="" width={900} height={900} loading="lazy" class="collection-card__backdrop" />
+                <>
+                  <Image src={sillasAmbiente} alt="" width={900} height={900} loading="lazy" class="collection-card__backdrop" />
+                  <div class="collection-card__ground" aria-hidden="true"></div>
+                </>
               )}
               <Image src={item.image} alt={item.imageAlt} width={1122} height={1402} loading="lazy" class="collection-card__image" />
               <div class="collection-card__veil" aria-hidden="true"></div>
@@ -65,8 +68,15 @@ const studioCards = new Set(['Sillas']);
      ambientadas del mosaico. */
   .collection-card--studio { background: var(--color-grafito); }
   .collection-card--studio :global(.collection-card__backdrop) {
-    position: absolute; z-index: -3; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    transform: scale(1.12); filter: blur(13px) saturate(1.05) brightness(.82);
+    position: absolute; z-index: -4; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 60% 92%;
+    transform: scale(1.8); filter: blur(22px) saturate(1.1) brightness(.88);
+  }
+  /* Sombra de contacto: sin ella el producto recortado se ve "flotando"
+     sobre el fondo en vez de apoyado en él. */
+  .collection-card--studio .collection-card__ground {
+    position: absolute; z-index: -3; inset-inline: 18%; inset-block-end: 11%; height: 12%;
+    background: radial-gradient(50% 100% at 50% 50%, rgba(20,16,12,.5), transparent 75%);
   }
   .collection-card--studio :global(.collection-card__image) { object-fit: contain; box-sizing: border-box; padding: 9% 13%; mix-blend-mode: multiply; }
   .collection-card--studio:hover :global(.collection-card__image),

@@ -199,7 +199,7 @@ export const personaliza: PersonalizaContent = {
   ctaKey: 'personaliza-empieza-diseno',
   comedor: {
     image: personalizaComedor,
-    imageAlt: 'Mesa de comedor extensible de madera con sillas tapizadas en tono crema',
+    imageAlt: 'Mesa de comedor rectangular con cubierta de mármol y base de metal dorado, en sala con acabados en piedra',
   },
   cama: {
     image: personalizaCama,
